@@ -289,8 +289,8 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px 0 10px}
       </div>
       <div class="card">
         <h3>Financeiro por contrato</h3>
-        <p class="sub">Vendas com preço (João Carlos). Percentual = quanto do valor do contrato já foi recebido.</p>
-        <div class="leg"><span><i style="background:var(--rec)"></i>Recebido</span><span><i style="background:var(--arec)"></i>A receber (já carregado)</span><span><i style="background:var(--fut)"></i>A faturar (falta carregar)</span></div>
+        <p class="sub">Vendas com preço (João Carlos). Percentual = quanto do contrato já está quitado. Paula Diamante paga líquido do SENAR (parte cinza).</p>
+        <div class="leg"><span><i style="background:var(--rec)"></i>Recebido</span><span><i style="background:#9aa6b8"></i>SENAR descontado</span><span><i style="background:var(--arec)"></i>A receber (já carregado)</span><span><i style="background:var(--fut)"></i>A faturar (falta carregar)</span></div>
         <div class="hb" id="hbFin"></div>
       </div>
     </div>
@@ -298,7 +298,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:24px 0 10px}
       <h3>Quadro de contratos</h3>
       <p class="sub" id="subK">—</p>
       <div class="tw"><table>
-        <thead><tr><th>Contrato</th><th>Situação</th><th class="n">Contrato (sc)</th><th class="n">Saído (sc)</th><th>% carregado</th><th class="n">Falta (sc)</th><th class="n">Viagens</th><th class="n">R$/sc</th><th class="n">Faturado</th><th class="n">Recebido</th><th class="n">A receber</th><th>% recebido</th><th>Última viagem</th></tr></thead>
+        <thead><tr><th>Contrato</th><th>Situação</th><th class="n">Contrato (sc)</th><th class="n">Saído (sc)</th><th>% carregado</th><th class="n">Falta (sc)</th><th class="n">Viagens</th><th class="n">R$/sc</th><th class="n">Faturado</th><th class="n">Recebido</th><th class="n">A receber</th><th>% quitado</th><th>Última viagem</th></tr></thead>
         <tbody id="tbK"></tbody><tfoot id="tfK"></tfoot>
       </table></div>
     </div>
@@ -437,7 +437,9 @@ function montaFiltros() {
 /* ---------- KPIs ---------- */
 function finPorContrato(lista) {   // a receber líquido por contrato (pagamentos podem vir em bloco)
   const m = {}; for (const c of lista) { if (!c.v) continue; (m[c.k] ||= { v: 0, r: 0 }); m[c.k].v += c.v; m[c.k].r += c.r || 0; }
-  let v = 0, r = 0, ar = 0; for (const k in m) { v += m[k].v; r += m[k].r; ar += Math.max(0, m[k].v - m[k].r); }
+  // a receber oficial de cada contrato (Paula Diamante: líquido do SENAR) limita o valor do período
+  const of = {}; for (const c of D.contratos) of[c.contrato] = Math.max(0, c.saldo_receber || 0);
+  let v = 0, r = 0, ar = 0; for (const k in m) { v += m[k].v; r += m[k].r; ar += Math.min(Math.max(0, m[k].v - m[k].r), k in of ? of[k] : Infinity); }
   return { v, r, ar };
 }
 function rKpis() {
@@ -568,10 +570,10 @@ function rContratos() {
   const fin = K.filter((c) => c.preco_sc);
   const fmx = Math.max(1, ...fin.map((c) => c.faturado + (c.a_faturar || 0)));
   $('hbFin').innerHTML = fin.map((c) => {
-    const rec = Math.min(c.recebido, c.faturado), ar = Math.max(0, c.faturado - c.recebido), fut = c.a_faturar || 0, tot = c.faturado + fut; const p = tot ? (c.recebido / tot) * 100 : 0;
+    const ar = Math.max(0, c.saldo_receber), sen = c.paga_liquido_senar ? Math.max(0, c.faturado - c.recebido - ar) : 0, rec = Math.max(0, Math.min(c.recebido, c.faturado - sen)), fut = c.a_faturar || 0, tot = c.faturado + fut; const p = tot ? ((c.faturado - ar) / tot) * 100 : 0;
     const w = (v) => (tot ? (v / tot) * 100 : 0);
     return `<div class="r"><div class="nm" title="${esc(c.contrato)}">${esc(c.contrato)}<small>R$ ${sc2(c.preco_sc)}/sc</small></div>
-      <div class="tr" style="width:${(tot / fmx) * 100}%" data-tip="<b>${esc(c.contrato)}</b><br><span class='sw' style='background:#2a8a45'></span>Recebido: ${rs(c.recebido)}<br><span class='sw' style='background:#e88a6f'></span>A receber: ${rs(ar)}<br><span class='sw' style='background:#cfd6e1'></span>A faturar: ${rs(fut)}"><i style="width:${w(rec)}%;background:var(--rec)"></i>${ar > 1 ? `<i style="width:${w(ar)}%;background:var(--arec)"></i>` : ''}${fut > 1 ? `<i style="flex:1;background:var(--fut)"></i>` : ''}</div>
+      <div class="tr" style="width:${(tot / fmx) * 100}%" data-tip="<b>${esc(c.contrato)}</b><br><span class='sw' style='background:#2a8a45'></span>Recebido: ${rs(c.recebido)}<br>${sen > 1 ? `<span class='sw' style='background:#9aa6b8'></span>SENAR descontado pelo comprador: ${rs(sen)}<br>` : ''}<span class='sw' style='background:#e88a6f'></span>A receber: ${rs(ar)}<br><span class='sw' style='background:#cfd6e1'></span>A faturar: ${rs(fut)}"><i style="width:${w(rec)}%;background:var(--rec)"></i>${sen > 1 ? `<i style="width:${w(sen)}%;background:#9aa6b8"></i>` : ''}${ar > 1 ? `<i style="width:${w(ar)}%;background:var(--arec)"></i>` : ''}${fut > 1 ? `<i style="flex:1;background:var(--fut)"></i>` : ''}</div>
       <div class="vl"><b class="num">${pc(p)}</b><br><small>${ar > 1 || fut > 1 ? 'falta ' + rsK(ar + fut) : rsK(c.faturado)}</small></div></div>`;
   }).join('') || '<div class="vazio">Sem vendas com preço no filtro. Contratos do James são vendas do próprio cliente.</div>';
   // quadro
@@ -581,13 +583,13 @@ function rContratos() {
     const gr = c.status === 'Aberto' ? 'Em aberto' : 'Encerrados e retiradas';
     if (gr !== grupo) { grupo = gr; html += `<tr class="grp"><td colspan="13">${gr}</td></tr>`; }
     const p = c.contrato_sc ? (c.retirado_sc / c.contrato_sc) * 100 : null;
-    const pr = c.preco_sc ? ((c.recebido) / (c.faturado + (c.a_faturar || 0) || 1)) * 100 : null;
-    const ar = c.faturado - c.recebido;
+    const ar = c.saldo_receber;
+    const pr = c.preco_sc ? ((c.faturado - Math.max(0, ar)) / (c.faturado + (c.a_faturar || 0) || 1)) * 100 : null;
     html += `<tr><td><span class="sw2" style="background:${corCli(c.cliente)}"></span><b>${esc(c.contrato)}</b><br><span class="mut" style="font-size:12px;margin-left:16px">${esc(nomeCli(c.cliente))}</span></td>
       <td>${statusK(c)}</td><td class="n">${c.contrato_sc ? sc(c.contrato_sc) : '—'}</td>
       <td class="n"><b>${sc2(c.retirado_sc)}</b>${per ? `<br><span class="mut">(${sc2(noPer[c.contrato] || 0)})</span>` : ''}</td>
       <td>${p == null ? '<span class="mut">—</span>' : `<div class="pr"><div class="b"><i style="width:${Math.min(100, p)}%;background:${corCli(c.cliente)}"></i></div><span>${pc(p)}</span></div>`}</td>
-      <td class="n">${c.contrato_sc ? (c.retirado_sc > c.contrato_sc + 0.5 ? `<span class="red" title="Carregado acima do contrato">+${sc2(c.retirado_sc - c.contrato_sc)}</span>` : sc2(Math.max(0, c.contrato_sc - c.retirado_sc))) : '—'}</td>
+      <td class="n">${c.contrato_sc ? (c.retirado_sc > c.contrato_sc + 0.5 ? `<span class="mut" title="Carregou acima do contrato (normal: dificilmente fecha no número exato)">+${sc2(c.retirado_sc - c.contrato_sc)}</span>` : sc2(Math.max(0, c.contrato_sc - c.retirado_sc))) : '—'}</td>
       <td class="n">${c.cargas}</td><td class="n">${c.preco_sc ? sc2(c.preco_sc) : '—'}</td>
       <td class="n">${c.preco_sc ? rs(c.faturado) : '<span class="mut">venda do cliente</span>'}</td><td class="n">${c.preco_sc ? rs(c.recebido) : '—'}</td>
       <td class="n ${ar > 1 ? 'red' : ''}">${c.preco_sc ? (ar < -1 ? `<span title="Recebido acima do faturado">${rs(ar)}</span>` : rs(Math.max(0, ar))) : '—'}</td>
@@ -596,10 +598,10 @@ function rContratos() {
   }
   $('tbK').innerHTML = html || '<tr><td colspan="13" class="mut">Nenhum contrato no filtro.</td></tr>';
   const v = K.filter((c) => c.preco_sc); const ab = K.filter((c) => c.status === 'Aberto');
-  const tf = soma(v, (c) => c.faturado), tr = soma(v, (c) => c.recebido), tfut = soma(v, (c) => c.a_faturar);
+  const tf = soma(v, (c) => c.faturado), tr = soma(v, (c) => c.faturado - Math.max(0, c.saldo_receber)), tfut = soma(v, (c) => c.a_faturar);
   $('tfK').innerHTML = `<tr><td>Total · ${K.length} contratos</td><td></td><td class="n">${sc(soma(K, (c) => c.contrato_sc))}</td><td class="n">${sc2(soma(K, (c) => c.retirado_sc))}</td><td></td>
     <td class="n">${sc2(soma(ab, (c) => Math.max(0, (c.contrato_sc || 0) - c.retirado_sc)))}</td><td class="n">${soma(K, (c) => c.cargas)}</td><td></td>
-    <td class="n">${rs(tf)}</td><td class="n">${rs(tr)}</td><td class="n">${rs(soma(v, (c) => Math.max(0, c.faturado - c.recebido)))}</td>
+    <td class="n">${rs(tf)}</td><td class="n">${rs(soma(v, (c) => c.recebido))}</td><td class="n">${rs(soma(v, (c) => Math.max(0, c.saldo_receber)))}</td>
     <td>${tf ? `<div class="pr"><div class="b"><i style="width:${Math.min(100, (tr / (tf + tfut)) * 100)}%;background:var(--rec)"></i></div><span>${pc((tr / (tf + tfut)) * 100)}</span></div>` : ''}</td><td></td></tr>`;
 }
 
