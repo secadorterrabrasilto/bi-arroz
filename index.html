@@ -3,628 +3,747 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BI Arroz 25/26 Terra Brasil</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>BI Arroz 25/26 · Terra Brasil</title>
+<meta name="robots" content="noindex">
 <style>
-/* VOICE: sala de controle da unidade — direto, numérico, sem enfeite.
-   IDEA: o painel da balança/armazém: um mostrador dominante (saldo em sacos) e réguas finas ao lado.
-   PICTURE: o mostrador de saldo + a cascata "do que entrou ao saldo" desenhada em barras.
-   COLOUR and TYPE: aço #d5dbe0, preto, branco, vermelho alarme #e8251a; noite #16191c. Inter Tight + Inter.
-   LAYOUT: faixa de topo com filtros, abas; mostrador 40% + réguas; tabelas largas roláveis. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#fff,#1f2327);--steel:light-dark(#d5dbe0,#2a3036);--ink:light-dark(#0d0f11,#eef1f3);--mut:light-dark(#57606a,#9aa4ad);--line:light-dark(#c3cad1,#353c43);--red:#e8251a;--ok:light-dark(#127a3e,#4cc47e);--jc:light-dark(#0d0f11,#eef1f3);--jm:light-dark(#7b8794,#7f8b97)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:"Inter Tight",Inter,sans-serif}.num{font-variant-numeric:tabular-nums}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --bg:#f4f2ec;--card:#fff;--ink:#1d2a22;--mut:#5f6b63;--line:#e2ded3;--soft:#f8f7f3;
+  --verde:#2f7d4f;--verde2:#d9efe1;--ouro:#c48a12;--ouro2:#fbefd2;--azul:#1f5fa8;--azul2:#dde9f8;
+  --vermelho:#c0392b;--vermelho2:#fbe3df;--cinza:#d7d3c8;
+  --jc:#2f7d4f;--jm:#c48a12;
+  --r:16px;--sh:0 1px 2px rgba(30,40,30,.06),0 4px 14px rgba(30,40,30,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header.top{background:#1d3b2a;color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.01em}
+.logo small{display:block;font-weight:500;font-size:13px;opacity:.75;letter-spacing:0}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:#f3d27a;display:grid;place-items:center;font-size:22px}
+.atual{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13.5px;opacity:.95}
+.atual .dot{width:9px;height:9px;border-radius:50%;background:#7ee29b;box-shadow:0 0 0 3px rgba(126,226,155,.25)}
+.atual.off .dot{background:#f0a35e;box-shadow:0 0 0 3px rgba(240,163,94,.25)}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:600;background:var(--verde);color:#fff;min-height:40px}
+.btn.claro{background:rgba(255,255,255,.14);color:#fff}
+.btn.lin{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.seg button:focus-visible,.tab:focus-visible{outline:3px solid #7aa7e6;outline-offset:2px}
+
+h1,h2,h3{margin:0;line-height:1.2}
+.sec{margin:26px 0 8px}
+.sec h2{font-size:22px}
+.sec p{margin:4px 0 0;color:var(--mut)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-hero{grid-template-columns:1.25fr .75fr}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-hero,.g3{grid-template-columns:1fr}}
+@media (max-width:640px){.g2,.g4{grid-template-columns:1fr}.wrap{padding:0 12px}.card{padding:16px}}
+
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-weight:600;color:var(--mut);min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* manchete */
+.manchete{display:flex;gap:18px;align-items:center;background:linear-gradient(120deg,#fff 0%,#fff 55%,#f3f8f4 100%)}
+.manchete .big{font-size:64px;line-height:1;width:96px;height:96px;border-radius:24px;background:var(--verde2);display:grid;place-items:center;flex:none}
+.manchete h1{font-size:28px;font-weight:800}
+.manchete h1 b{color:var(--verde)}
+.manchete p{margin:8px 0 0;color:var(--mut);font-size:16.5px}
+.manchete .acoes{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){.manchete{flex-direction:column;align-items:flex-start}.manchete .big{width:64px;height:64px;font-size:40px}.manchete h1{font-size:22px}}
+
+/* caminho do arroz */
+.caminho{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.passo{position:relative;padding:16px 14px 14px;border-radius:14px;background:var(--soft);margin:0 10px;border:2px solid transparent;text-align:left;cursor:pointer}
+.passo:hover,.passo.on{border-color:var(--ink)}
+.passo .em{font-size:34px;line-height:1}
+.passo .t{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-top:6px}
+.passo .v{font-size:27px;font-weight:800;margin-top:2px}
+.passo .v small{font-size:14px;font-weight:600;color:var(--mut)}
+.passo .s{font-size:13.5px;color:var(--mut);margin-top:2px}
+.passo:not(:last-child)::after{content:"➜";position:absolute;right:-19px;top:42%;font-size:20px;color:#a6a193}
+.passo.p1{background:#f2f7ec}.passo.p2{background:#fdf3e1}.passo.p3{background:#e8f0fa}.passo.p4{background:#e6f4ea}
+.explica{margin-top:14px;background:#fffbea;border:1px dashed #e4cf8a;border-radius:12px;padding:12px 14px;font-size:15px}
+.explica b{color:var(--ink)}
+@media (max-width:820px){.caminho{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.passo{margin:0}.passo::after{display:none}}
+
+/* silo */
+.silo{display:flex;gap:18px;align-items:center}
+.silo svg{flex:none;width:150px;height:auto}
+.silo .leg{display:grid;gap:10px;flex:1}
+.leg .l{display:flex;gap:10px;align-items:flex-start}
+.leg .sw{width:14px;height:14px;border-radius:4px;flex:none;margin-top:4px}
+.leg .l b{display:block;font-size:20px}
+.leg .l span{font-size:13.5px;color:var(--mut)}
+@media (max-width:640px){.silo svg{width:110px}}
+
+/* barra de contrato */
+.ctr{padding:14px 0;border-top:1px solid var(--line)}
+.ctr:first-of-type{border-top:0;padding-top:4px}
+.ctr .cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.ctr .nm{font-weight:700;font-size:16.5px}
+.ctr .nm small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
+.ctr .pc{font-weight:800;font-size:18px}
+.trilho{position:relative;height:26px;background:#eceae3;border-radius:13px;margin:8px 0 6px;overflow:visible}
+.trilho i{position:absolute;left:0;top:0;bottom:0;border-radius:13px;background:var(--verde)}
+.trilho .cam{position:absolute;top:-6px;font-size:24px;transform:translateX(-80%) scaleX(-1);transition:left .6s}
+.trilho .meta{position:absolute;right:8px;top:3px;font-size:14px}
+.ctr .rod{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);gap:10px;flex-wrap:wrap}
+.ctr .rod b{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--azul2);color:var(--azul);vertical-align:middle}
+.tag.ok{background:var(--verde2);color:var(--verde)}.tag.al{background:var(--vermelho2);color:var(--vermelho)}.tag.ou{background:var(--ouro2);color:#8a5d00}
+
+/* dinheiro */
+.din{display:flex;gap:18px;align-items:center}
+.din svg{width:150px;flex:none}
+.din .leg{flex:1}
+
+/* gráfico de barras */
+.chart{position:relative}
+.bars{display:flex;align-items:flex-end;gap:3px;height:210px;padding-top:24px;border-bottom:2px solid var(--line)}
+.bars .col{flex:1;display:flex;flex-direction:column-reverse;align-items:stretch;height:100%;cursor:pointer;position:relative;min-width:4px}
+.bars .col span{display:block;border-radius:4px 4px 0 0}
+.bars .col:hover span,.bars .col.on span{filter:brightness(.85)}
+.bars .col.on::after{content:"";position:absolute;inset:auto -1px -6px -1px;height:4px;background:var(--ink);border-radius:2px}
+.bars .col .lb{border-radius:0;position:absolute;top:auto;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.xlab{display:flex;gap:3px;margin-top:6px}
+.xlab span{flex:1;font-size:11px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;min-width:4px}
+.media{position:absolute;left:0;right:0;border-top:2px dashed #9a958a;pointer-events:none}
+.media em{position:absolute;right:0;top:-20px;font-size:12px;font-style:normal;background:var(--bg);padding:0 4px;color:var(--mut)}
+.chips{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin-top:10px}
+.chips i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:fixed;z-index:60;background:#1d2a22;color:#fff;padding:8px 11px;border-radius:10px;font-size:13.5px;pointer-events:none;max-width:260px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+/* barras horizontais */
+.hb{display:grid;gap:10px}
+.hb .r{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.hb .r .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .r .bb{height:16px;background:#eceae3;border-radius:8px;position:relative;overflow:hidden}
+.hb .r .bb i{position:absolute;top:0;bottom:0;left:0;border-radius:8px}
+.hb .r .vv{font-weight:700;min-width:84px;text-align:right}
+@media (max-width:640px){.hb .r{grid-template-columns:1fr auto}.hb .r .bb{grid-column:1/-1;order:3}}
+
+/* área de detalhes */
+.detalhes{margin-top:34px;padding-top:8px;border-top:3px solid var(--ink)}
+.filtros{position:sticky;top:0;z-index:20;background:rgba(244,242,236,.96);backdrop-filter:blur(6px);padding:12px 0;margin:8px 0 6px;border-bottom:1px solid var(--line)}
+.filtros .lin{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.fld{display:grid;gap:3px;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.fld select,.fld input{min-height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;font-size:15px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);max-width:100%}
+.fld select{min-width:200px}
+@media (max-width:900px){.filtros{position:static;background:transparent;backdrop-filter:none}}
+.resumoF{font-size:14px;color:var(--mut);margin-top:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--mut);min-height:40px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab .n{display:inline-block;background:var(--vermelho);color:#fff;border-radius:999px;font-size:12px;padding:0 7px;margin-left:6px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:14px 16px;border-left:6px solid var(--verde)}
+.kpi .t{font-size:13px;color:var(--mut);font-weight:600}
+.kpi .v{font-size:25px;font-weight:800;margin-top:2px}
+.kpi .s{font-size:13px;color:var(--mut)}
+.kpi.az{border-left-color:var(--azul)}.kpi.ou{border-left-color:var(--ouro)}.kpi.vm{border-left-color:var(--vermelho)}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);padding:10px 10px;border-bottom:2px solid var(--line);white-space:nowrap;background:#fff;position:sticky;top:0}
+td{padding:10px;border-bottom:1px solid #eeebe3;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover td{background:#faf8f2}
+tfoot td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+.tw{overflow:auto;max-height:620px;border-radius:12px}
+.mini{height:10px;background:#eceae3;border-radius:5px;min-width:90px;position:relative;overflow:hidden}
+.mini i{position:absolute;inset:0 auto 0 0;background:var(--verde);border-radius:5px}
+.red{color:var(--vermelho)}.grn{color:var(--verde)}
+.dot2{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+@media (max-width:700px){
+  table.stk thead{display:none}
+  table.stk tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+  table.stk td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 2px;text-align:right}
+  table.stk td::before{content:attr(data-l);font-weight:600;color:var(--mut);text-align:left}
+  table.stk tfoot tr{display:block}
+}
+
+/* dia */
+.diaNav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.diaNav input{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff}
+.diaNav .tit{font-size:20px;font-weight:800;margin-right:6px}
+.caminhoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:14px}
+.truck{background:#fff;border-radius:14px;box-shadow:var(--sh);padding:12px 14px;border-top:6px solid var(--verde)}
+.truck .h{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);font-weight:600}
+.truck .sc{font-size:24px;font-weight:800;margin:2px 0}
+.truck .k{font-size:14px;font-weight:600}
+.truck .m{font-size:13px;color:var(--mut);margin-top:4px}
+.vazio{padding:30px;text-align:center;color:var(--mut);background:#fff;border-radius:14px;border:1px dashed var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:520px}
+.cal .h{font-size:12px;color:var(--mut);text-align:center;font-weight:700}
+.cal button{aspect-ratio:1;border:0;border-radius:8px;font-size:11.5px;font-weight:700;background:#eceae3;color:var(--mut);padding:0;display:grid;place-items:center;line-height:1.05}
+.cal button small{display:block;font-weight:500;font-size:10px;opacity:.85}
+.cal button.on{outline:3px solid var(--ink);outline-offset:1px}
+.cal .x{visibility:hidden}
+
+.alerta{border-left:6px solid var(--vermelho);background:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.alerta h3{font-size:16px}
+.alerta p{margin:6px 0 0;font-size:14.5px;color:var(--mut)}
+.alerta .imp{float:right;font-weight:800;color:var(--vermelho);margin-left:10px}
+
+.nota{font-size:13.5px;color:var(--mut);margin-top:10px}
+.ajuda{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ouro2);color:#8a5d00;font-size:13px;font-weight:800;border:0;padding:0;vertical-align:2px;margin-left:4px}
+
+footer{padding:30px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+
+/* portão */
+.gate{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#1d3b2a,#2f5d40);display:grid;place-items:center;padding:20px}
+.gate[hidden]{display:none}
+.gbox{width:min(100%,410px);background:#fff;border-radius:20px;padding:28px;display:grid;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.gbox .ic{font-size:44px}
+.gbox h2{font-size:23px}
+.gbox p{margin:0;color:var(--mut)}
+.gbox input[type=password]{min-height:52px;font-size:20px;border:2px solid var(--line);border-radius:12px;padding:0 14px;letter-spacing:.12em}
+.gbox .err{color:var(--vermelho);font-weight:600}
+.gbox .chk{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--mut)}
+.gbox .btn{min-height:50px;font-size:17px}
+[hidden]{display:none!important}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<style>
-.top{background:var(--steel);border-bottom:3px solid var(--ink)}
-.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:16px}
-.top h1{margin:0;font-size:clamp(24px,3.4vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-.top p{margin:6px 0 0;color:var(--mut);font-size:14px}
-.src{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:6px;font-weight:600;cursor:pointer}
-.btn.sec{background:transparent;color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:default}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
-.badge.prev i{background:var(--red)}
-</style>
 <header class="top">
   <div class="wrap">
-    <div>
-      <h1>Arroz 25/26 · Terra Brasil — saldos e contratos</h1>
-      <p>Pium-TO · João Carlos da Costa e James Mafra/Vicente Ceolin · sacos de 60 kg · <span id="dataRef">—</span></p>
-    </div>
-    <div class="src">
-      <span class="badge" id="srcBadge"><i></i><span id="srcTxt">Carregando…</span></span>
-      <button class="btn sec" id="btnRec" type="button">Recarregar</button>
-    </div>
+    <div class="logo"><div class="ic" aria-hidden="true">🌾</div><div>Arroz Safra 25/26<small>Terra Brasil · Unidade Pium-TO</small></div></div>
+    <div class="atual" id="atual"><span class="dot"></span><span id="atTxt">Buscando dados…</span><button class="btn claro" id="btnRec" type="button">Atualizar</button></div>
   </div>
 </header>
 
+<main class="wrap" id="app" hidden>
 
-<style>
-.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:10px;padding-bottom:10px}
-.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-.seg button{min-height:40px;padding:0 12px;border:0;background:transparent;cursor:pointer;font-weight:500;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.fl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
-.fl input,.fl select{min-height:40px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 8px;max-width:240px}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;padding:10px 12px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;border-bottom:3px solid transparent;margin-bottom:-11px}
-.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
-@media(max-width:900px){.bar{position:static}}
-</style>
-<nav class="bar" aria-label="Filtros e seções">
-  <div class="wrap">
-    <div class="seg" role="group" aria-label="Cliente" id="segCli">
-      <button type="button" data-c="" aria-pressed="true">Todos</button><button type="button" data-c="JOÃO CARLOS" aria-pressed="false">João Carlos</button><button type="button" data-c="JAMES / VICENTE" aria-pressed="false">James</button>
-    </div>
-    <label class="fl">De <input type="date" id="dIni"></label>
-    <label class="fl">Até <input type="date" id="dFim"></label>
-    <button class="btn sec" type="button" id="btnLimpa" style="min-height:40px">Limpar período</button>
-    <div class="tabs" id="tabs">
-      <a href="#geral">Visão geral</a><a href="#dia">Carregamento do dia</a><a href="#resumo">Resumo da 1ª aba</a><a href="#contratos">Contratos</a><a href="#cargas">Cargas</a><a href="#recebimento">Recebimento</a><a href="#atencao">Atenção</a>
+  <!-- ================= PARTE 1: VISÃO RÁPIDA ================= -->
+  <div class="card manchete" style="margin-top:20px">
+    <div class="big" aria-hidden="true">🚚</div>
+    <div>
+      <h1 id="mTit">—</h1>
+      <p id="mSub">—</p>
+      <div class="acoes"><button class="btn" type="button" id="mVer">Ver os caminhões desse dia ↓</button></div>
     </div>
   </div>
-</nav>
 
-<style>
-main{padding:22px 0 48px}
-.view{display:none}.view.on{display:block}
-.lead{font-size:17px;max-width:75ch;margin:0 0 20px}
-.lead b{font-family:"Inter Tight",sans-serif}
-.dash{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:16px;align-items:stretch}
-@media(max-width:820px){.dash{grid-template-columns:minmax(0,1fr)}}
-.big{background:var(--ink);color:var(--bg);border-radius:10px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.big .k{font-size:13px;opacity:.75;margin:0}
-.big .v{font-size:clamp(40px,6vw,68px);line-height:1;font-weight:700;margin:6px 0 0;letter-spacing:-.02em}
-.big .u{font-size:14px;opacity:.75}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:14px}
-.split .v2{font-size:22px;font-weight:600}
-.cli{display:grid;gap:10px}.cli .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}.cli .r b{font-family:'Inter Tight',sans-serif;font-size:20px;font-weight:600}.cli .t{grid-column:1/-1;height:8px;background:color-mix(in srgb,var(--bg) 20%,transparent);border-radius:2px;overflow:hidden}.cli .t i{display:block;height:100%;background:var(--bg)}.cli .r small{grid-column:1/-1;opacity:.7;font-size:12px}
-.strips{display:grid;gap:8px}
-.strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:6px;padding:10px 14px}
-.strip.al{border-left-color:var(--red)}
-.strip .k{font-size:13px;color:var(--mut)}.strip .v{font-size:22px;font-weight:600;white-space:nowrap}
-.strip .s{grid-column:1/-1;font-size:12px;color:var(--mut)}
-h2{font-size:20px;margin:30px 0 4px;font-weight:600}
-.note{color:var(--mut);font-size:13px;margin:0 0 12px;max-width:80ch}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
-.card h3{margin:0 0 10px;font-size:15px;font-weight:600}
-.wf{display:grid;gap:7px}
-.wf .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px}
-.wf .r .lab{color:var(--mut)}.wf .r.tot .lab,.wf .r.tot .val{color:var(--ink);font-weight:700}
-.wf .r .val{white-space:nowrap}
-.wf .trk{grid-column:1/-1;height:12px;position:relative;background:color-mix(in srgb,var(--steel) 45%,transparent);border-radius:2px}
-.wf .trk span{position:absolute;top:0;bottom:0;border-radius:2px;background:var(--ink)}
-.wf .r.d .trk span{background:var(--red)}.wf .r.c .trk span{background:var(--ok)}.wf .r.s .trk span{background:var(--jm)}
-.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:6px;flex-wrap:wrap}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px rgb(0 0 0/.15);border-radius:6px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:5}
-</style>
-<main class="wrap">
+  <div class="sec" style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+    <div><h2>O caminho do arroz</h2><p>Do que chegou da lavoura até o que ainda está guardado. Toque em cada etapa para entender.</p></div>
+    <div class="seg" id="segH" role="group" aria-label="Escolher cliente">
+      <button type="button" data-c="" aria-pressed="true">Todos</button>
+      <button type="button" data-c="JOÃO CARLOS" aria-pressed="false">João Carlos</button>
+      <button type="button" data-c="JAMES / VICENTE" aria-pressed="false">James / Vicente</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="caminho" id="caminho"></div>
+    <div class="explica" id="explica"></div>
+  </div>
 
-<section class="view" id="v-geral">
-  <p class="lead" id="lead">—</p>
-  <div class="dash">
-    <div class="big">
-      <div><p class="k" id="bigK">Saldo armazenado</p><p class="v num" id="bigV">—</p><span class="u">sacos na unidade hoje</span></div>
-      <div class="cli" id="bigCli"></div>
-      <div class="split">
-        <div><p class="k">Já vendido (a carregar)</p><div class="v2 num" id="bigC">—</div></div>
-        <div><p class="k">Livre para venda</p><div class="v2 num" id="bigL">—</div></div>
+  <div class="grid g-hero" style="margin-top:16px">
+    <div class="card">
+      <h3 style="font-size:19px">Contratos que ainda estão carregando</h3>
+      <p class="nota" style="margin:4px 0 8px">O caminhão mostra até onde já foi carregado. A barra cheia é o contrato inteiro.</p>
+      <div id="abertos"></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h3 style="font-size:19px">Quanto tem no armazém agora</h3>
+        <div class="silo" style="margin-top:10px"><svg id="silo" viewBox="0 0 160 220" role="img" aria-label="Silo"></svg><div class="leg" id="siloLeg"></div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:19px">Dinheiro das vendas <span style="font-weight:500;color:var(--mut);font-size:14px">· João Carlos</span></h3>
+        <div class="din" style="margin-top:10px"><svg id="donut" viewBox="0 0 120 120" role="img" aria-label="Recebido e a receber"></svg><div class="leg" id="dinLeg"></div></div>
       </div>
     </div>
-    <div class="strips" id="strips"></div>
   </div>
-  <h2>Do que entrou ao saldo atual</h2>
-  <p class="note">Saldo de hoje (o filtro de período não muda o saldo). O João Carlos recebe como crédito a secagem 9% e a armazenagem/expedição cobradas do James.</p>
-  <div class="cols" id="wfs"></div>
-  <h2>Movimento por semana</h2>
-  <p class="note" id="movNote">Sacos recebidos (verde) e retirados por semana, no período e cliente escolhidos.</p>
-  <div class="cols">
-    <div class="card"><h3>Recebimento (sacos verdes)</h3><div class="leg" id="legE"></div><div class="fig" id="figE"><svg role="img" aria-label="Recebimento por semana"></svg></div></div>
-    <div class="card"><h3>Retiradas (sacos)</h3><div class="leg" id="legS"></div><div class="fig" id="figS"><svg role="img" aria-label="Retiradas por semana"></svg></div></div>
+
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+      <div><h3 style="font-size:19px">Sacos carregados por dia</h3><p class="nota" style="margin:4px 0 0">Cada barra é um dia. Passe o dedo ou o mouse para ver o número; toque para abrir os caminhões do dia.</p></div>
+      <div class="seg" id="segJan" role="group" aria-label="Período do gráfico">
+        <button type="button" data-n="30" aria-pressed="true">30 dias</button>
+        <button type="button" data-n="60" aria-pressed="false">60 dias</button>
+        <button type="button" data-n="0" aria-pressed="false">Safra toda</button>
+      </div>
+    </div>
+    <div class="chart" style="margin-top:14px"><div class="bars" id="barsDia"></div><div class="xlab" id="xDia"></div></div>
+    <div class="chips"><span><i style="background:var(--jc)"></i>João Carlos</span><span><i style="background:var(--jm)"></i>James / Vicente</span><span>- - - média dos dias com carga</span></div>
   </div>
-</section>
 
-<style>
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th{position:sticky;top:0;background:var(--steel);text-align:left;font-weight:600;padding:9px 10px;white-space:nowrap;font-size:12px}
-td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
-@media(min-width:601px){td:first-child{min-width:190px}}td.obs{min-width:280px}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tbody tr.click{cursor:pointer}tbody tr.click:hover{background:color-mix(in srgb,var(--steel) 35%,transparent)}
-tfoot td{font-weight:700;border-top:2px solid var(--ink)}
-.pill{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--line);font-size:12px;white-space:nowrap}
-.pill.ab{border-color:var(--red);color:var(--red);font-weight:600}
-.prog{display:flex;align-items:center;gap:6px;min-width:120px}.prog i{flex:1;height:6px;background:var(--steel);border-radius:3px;position:relative;overflow:hidden}.prog i s{position:absolute;inset:0 auto 0 0;background:var(--ink);text-decoration:none}
-.red{color:var(--red);font-weight:600}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
-.tools input[type=search]{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 10px;width:min(100%,320px)}
-.chk{display:flex;align-items:center;gap:6px;font-size:14px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 6px 4px 12px;font-size:13px}
-.chip button{border:0;background:transparent;color:inherit;cursor:pointer;min-height:28px;min-width:28px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack tbody tr{border-top:1px solid var(--line)}}
-</style>
-<style>
-.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.dhead input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 10px}
-.dhead .btn{min-width:48px}
-.dday{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,3vw,32px);font-weight:700;margin:0 6px 0 4px;text-transform:capitalize}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.kpi.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.kpi .k{font-size:12px;opacity:.75;margin:0}.kpi .v{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;margin:2px 0 0;white-space:nowrap}
-.kpi .s{font-size:12px;opacity:.75;margin:2px 0 0}
-.up{color:var(--ok)}.dn{color:var(--red)}
-.patio{position:relative;min-height:220px}.patio>svg{position:absolute;inset:0;width:100%;height:100%}
-.patio .tk{cursor:pointer}.patio .tk:focus{outline:none}.patio .tk.sel rect.cg{stroke:var(--ink);stroke-width:3}
-.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
-.crow:first-child{border-top:0}
-@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}}
-.crow b{font-weight:600}.crow .q{font-size:13px;color:var(--mut);grid-column:1/-1}
-.pbar{grid-column:1/-1;display:flex;height:16px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--steel) 55%,transparent)}
-.pbar i{display:block;height:100%}.pbar .a{background:var(--ink)}.pbar .h{background:var(--red)}
-.trucks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.trk{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c,var(--ink));border-radius:8px;padding:12px 14px;display:grid;gap:4px}
-.trk.sel{outline:3px solid var(--red);outline-offset:1px}
-.trk .t1{display:flex;justify-content:space-between;gap:8px;font-weight:600}.trk .t1 span:last-child{font-family:"Inter Tight",sans-serif;font-size:20px}
-.trk .t2{font-size:13px;color:var(--mut)}.trk .t3{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}
-.cal{display:grid;gap:4px;overflow-x:auto}
-.cal .wk{display:grid;grid-template-columns:34px repeat(var(--n),minmax(30px,1fr));gap:4px;align-items:center}
-.cal .dl{font-size:11px;color:var(--mut)}
-.cal button{min-height:34px;border:1px solid var(--line);border-radius:4px;font-size:11px;cursor:pointer;padding:0;background:var(--panel);color:var(--ink)}
-.cal button.z{color:var(--mut)}.cal button.cur{outline:3px solid var(--ink);outline-offset:1px}
-.cal .mh{font-size:11px;color:var(--mut);text-align:center}
-.calleg{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut);margin-top:8px}.calleg i{width:18px;height:12px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
-.ok{color:var(--ok);font-weight:600}.bad{color:var(--red);font-weight:600}
-.conf{font-size:12px}
-td.dv{background:color-mix(in srgb,var(--red) 12%,transparent)}
-tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
-.stmt{display:grid;gap:0;max-width:640px}
-.stmt div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px}
-.stmt div:first-child{border-top:0}.stmt .fin{font-weight:700;border-top:2px solid var(--ink);font-size:16px}
-.stmt .h{font-size:12px;color:var(--mut);font-weight:600}
-</style>
-<section class="view" id="v-dia">
-  <div class="dhead">
-    <button class="btn sec" type="button" id="dPrev" aria-label="Dia anterior com carga">&#9664;</button>
-    <span class="dday" id="dNome">—</span>
-    <button class="btn sec" type="button" id="dNext" aria-label="Próximo dia com carga">&#9654;</button>
-    <input type="date" id="dSel" aria-label="Escolher o dia">
-    <button class="btn sec" type="button" id="dUlt">Último dia</button>
-  </div>
-  <div class="kpis" id="dKpis"></div>
-  <h2>Pátio do dia</h2>
-  <p class="note">Cada caminhão aparece no horário da pesagem. Quanto maior, mais sacos levou. A cor é o contrato. Toque num caminhão para ver a carga.</p>
-  <div class="card"><div class="leg" id="dLeg"></div><div class="patio" id="dPatio"><svg role="img" aria-label="Caminhões do dia por horário"></svg></div></div>
-  <h2>Quanto cada contrato andou no dia</h2>
-  <p class="note">A barra é o contrato inteiro: <b>preto</b> = carregado até o dia anterior, <b class="bad">vermelho</b> = carregado neste dia, cinza = o que ainda falta.</p>
-  <div class="card" id="dContr"></div>
-  <h2>Caminhões do dia</h2>
-  <div class="trucks" id="dCards"></div>
-  <h2>Calendário de carregamento</h2>
-  <p class="note">Sacos retirados por dia nas últimas semanas (os dois clientes). Quanto mais escuro, mais carga. Cada quadrado mostra os sacos do dia (1,6k = 1.600 sacos); ponto = sem carga. Toque num dia para abrir.</p>
-  <div class="card"><div class="cal" id="dCal"></div><div class="calleg"><span>menos</span><i style="background:var(--panel)"></i><i style="background:color-mix(in srgb,var(--red) 30%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--red) 60%,var(--panel))"></i><i style="background:var(--red)"></i><span>mais</span></div></div>
-</section>
+  <!-- ================= PARTE 2: DETALHES ================= -->
+  <section class="detalhes" id="detalhes">
+    <div class="sec"><h2>Detalhes e filtros</h2><p>Para quem quer conferir: escolha cliente, contrato e período. Tudo abaixo obedece aos filtros.</p></div>
 
-<section class="view" id="v-resumo">
-  <p class="lead" id="rLead">—</p>
-  <h2>Estoque por cliente</h2>
-  <p class="note">Coluna "1ª aba" = o que a planilha de ENTRADA mostra hoje. Coluna "Abas" = recalculado pelas cargas lançadas. Fundo vermelho = diferença maior que 1 saco ou R$ 1.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">João Carlos · 1ª aba</th><th class="n">João Carlos · abas</th><th class="n">James · 1ª aba</th><th class="n">James · abas</th></tr></thead><tbody id="rEst"></tbody></table></div>
-  <h2>Saldo armazenado do João Carlos</h2>
-  <p class="note">O quadro da 1ª aba, linha por linha, ao lado do mesmo cálculo feito pelas abas.</p>
-  <div class="card"><div class="stmt" id="rBal"></div></div>
-  <h2>Quadro de compradores</h2>
-  <p class="note">Como está na 1ª aba. A última coluna diz se bate com a aba de cada lote.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Comprador</th><th class="n">Inteiro</th><th class="n">Qtde (sc)</th><th class="n">R$/sc</th><th class="n">Valor total</th><th class="n">Recebido</th><th class="n">SENAR</th><th class="n">Líquido</th><th>Confere com as abas?</th></tr></thead><tbody id="rComp"></tbody></table></div>
-  <h2>Contratos abertos</h2>
-  <p class="note">Quadros "Resumo contratos abertos" da 1ª aba, com o volume recalculado pelas cargas.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Cliente</th><th class="n">R$/sc</th><th class="n">Contrato (sc)</th><th class="n">Retirado · 1ª aba</th><th class="n">Retirado · abas</th><th class="n">Falta carregar · abas</th><th>% carregado</th><th class="n">A faturar · abas</th></tr></thead><tbody id="rAb"></tbody></table></div>
-</section>
+    <div class="filtros">
+      <div class="lin">
+        <label class="fld">Cliente<select id="fCli"><option value="">Todos</option><option value="JOÃO CARLOS">João Carlos</option><option value="JAMES / VICENTE">James / Vicente</option></select></label>
+        <label class="fld">Contrato<select id="fK"><option value="">Todos os contratos</option></select></label>
+        <label class="fld">De<input type="date" id="fIni"></label>
+        <label class="fld">Até<input type="date" id="fFim"></label>
+        <div class="seg" id="segP" role="group" aria-label="Atalhos de período">
+          <button type="button" data-p="7" aria-pressed="false">7 dias</button>
+          <button type="button" data-p="30" aria-pressed="false">30 dias</button>
+          <button type="button" data-p="0" aria-pressed="true">Safra toda</button>
+        </div>
+        <button class="btn lin" type="button" id="fLimpa">Limpar filtros</button>
+      </div>
+      <div class="resumoF" id="fRes"></div>
+    </div>
 
-<section class="view" id="v-contratos">
-  <h2 style="margin-top:0">Contratos do João Carlos</h2>
-  <p class="note">Toque num contrato para ver as cargas dele. Abertos conforme o quadro "Resumo contratos abertos" da 1ª aba da ENTRADA; Sérgio e João Alberto são retiradas sem venda.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Situação</th><th class="n">Contrato (sc)</th><th class="n">Carregado (sc)</th><th>% carregado</th><th class="n">A carregar (sc)</th><th class="n">R$/sc</th><th class="n">Faturado</th><th class="n">Recebido</th><th class="n">A receber</th><th class="n">A faturar</th><th class="n">Cargas</th><th>Observação</th></tr></thead><tbody id="tbJC"></tbody><tfoot id="tfJC"></tfoot></table></div>
-  <h2>Contratos do James</h2>
-  <p class="note">Vendas do próprio James carregadas na unidade. O financeiro é do cliente; a unidade cobra secagem, armazenagem e expedição em sacos.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Contrato</th><th>Situação</th><th class="n">Contrato (sc)</th><th class="n">Carregado (sc)</th><th>% carregado</th><th class="n">A carregar (sc)</th><th class="n">Cargas</th><th>Última carga</th></tr></thead><tbody id="tbJM"></tbody><tfoot id="tfJM"></tfoot></table></div>
-</section>
+    <div class="kpis" id="kpis"></div>
 
-<section class="view" id="v-cargas">
-  <div class="tools">
-    <input type="search" id="q" placeholder="Buscar placa, contrato ou data" aria-label="Buscar cargas">
-    <label class="chk"><input type="checkbox" id="semPg"> Só sem pagamento lançado</label>
-    <span id="chipK"></span>
-    <button class="btn sec" type="button" id="btnCopy">Copiar tabela</button>
-  </div>
-  <p class="note" id="cgNote">—</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Hora</th><th>Cliente</th><th>Contrato</th><th>Placa</th><th class="n">Sacos brutos</th><th class="n">Sacos limpo/seco</th><th class="n">Valor</th><th class="n">Recebido</th></tr></thead><tbody id="tbCg"></tbody><tfoot id="tfCg"></tfoot></table></div>
-</section>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-t="dia" aria-selected="true">📅 Dia a dia</button>
+      <button class="tab" role="tab" data-t="contratos" aria-selected="false">📄 Contratos</button>
+      <button class="tab" role="tab" data-t="cargas" aria-selected="false">🚚 Todas as cargas</button>
+      <button class="tab" role="tab" data-t="entradas" aria-selected="false">🌾 Entradas</button>
+      <button class="tab" role="tab" data-t="financeiro" aria-selected="false">💰 Financeiro</button>
+      <button class="tab" role="tab" data-t="conferencia" aria-selected="false">✅ Conferência da 1ª aba<span class="n" id="nAt" hidden></span></button>
+    </div>
 
-<section class="view" id="v-recebimento">
-  <h2 style="margin-top:0">Recebimento por dia</h2>
-  <p class="note">Sacos verdes e limpos/secos que entraram, por dia e cliente, no período escolhido.</p>
-  <div class="card"><div class="leg" id="legD"></div><div class="fig" id="figD"><svg role="img" aria-label="Recebimento por dia"></svg></div></div>
-  <h2>Resumo do recebimento</h2>
-  <div class="scroll"><table class="stack"><thead><tr><th>Cliente</th><th class="n">Dias com carga</th><th class="n">Cargas</th><th class="n">Sacos verdes</th><th class="n">Sacos limpo/seco</th><th class="n">Rendimento</th></tr></thead><tbody id="tbRec"></tbody></table></div>
-</section>
+    <!-- dia -->
+    <div data-v="dia">
+      <div class="card">
+        <div class="diaNav">
+          <span class="tit" id="dTit">—</span>
+          <button class="btn lin" type="button" id="dAnt" aria-label="Dia anterior com carga">◀ Anterior</button>
+          <input type="date" id="dSel" aria-label="Escolher dia">
+          <button class="btn lin" type="button" id="dPro" aria-label="Próximo dia com carga">Próximo ▶</button>
+          <button class="btn" type="button" id="dUlt">Último dia</button>
+        </div>
+        <div class="kpis" id="dK" style="margin-top:14px"></div>
+        <div id="dCam" class="caminhoes"></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h3 style="font-size:17px">Calendário de carregamento</h3><p class="nota" style="margin:4px 0 10px">Mais escuro = mais sacos no dia. Toque num dia para abrir.</p><div class="cal" id="cal"></div></div>
+        <div class="card"><h3 style="font-size:17px">Por hora do dia</h3><p class="nota" style="margin:4px 0 10px">Em que horário os caminhões costumam carregar (período filtrado).</p><div class="chart"><div class="bars" id="barsHora" style="height:170px"></div><div class="xlab" id="xHora"></div></div></div>
+      </div>
+    </div>
 
-<section class="view" id="v-atencao">
-  <h2 style="margin-top:0">Pontos de atenção nas planilhas</h2>
-  <p class="note">O painel usa as abas de cada lote. Aqui aparecem as diferenças com o resumo da planilha e o que precisa de lançamento.</p>
-  <div class="scroll"><table class="stack"><thead><tr><th class="n">Nº</th><th>Ponto</th><th>O que foi encontrado</th><th>Impacto</th></tr></thead><tbody id="tbAt"></tbody></table></div>
-  <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:600">Como os números são calculados</summary>
-    <ul class="note" style="margin-top:8px">
-      <li>Entradas: abas JOAO CARLOS e JAMES da planilha de ENTRADA (peso líquido, descontos de impureza e umidade, total limpo e seco).</li>
-      <li>Saídas do João Carlos: abas de cada lote da SAÍDA (Christian 1° ao 7°, Felipe Macari, Ana Paula/Diamante, Sérgio, João Alberto). A aba SAIDA GERAL não é usada.</li>
-      <li>Saídas do James: aba JAMES 25-26; armazenagem e expedição convertidas a R$ 100,00 por saco, como na planilha.</li>
-      <li>Retirado = peso líquido ÷ 60. Faturado = sacos limpos e secos × preço do contrato. A receber = faturado − recebido.</li>
-      <li>Livre para venda = saldo armazenado − sacos que faltam carregar nos contratos abertos.</li>
-    </ul>
-  </details>
-</section>
+    <!-- contratos -->
+    <div data-v="contratos" hidden>
+      <div class="card"><h3 style="font-size:17px">Sacos carregados por contrato</h3><p class="nota" style="margin:4px 0 12px">Barra = quanto já saiu de cada contrato no período filtrado.</p><div class="hb" id="hbK"></div></div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="font-size:17px">Quadro de contratos</h3>
+        <div class="tw" style="margin-top:10px"><table class="stk"><thead><tr><th>Contrato</th><th>Cliente</th><th>Situação</th><th class="n">Contrato (sc)</th><th class="n">Carregado (sc)</th><th>% carregado</th><th class="n">Falta (sc)</th><th class="n">R$/saco</th><th class="n">Cargas</th><th>Última carga</th></tr></thead><tbody id="tbK"></tbody><tfoot id="tfK"></tfoot></table></div>
+        <p class="nota">Números do contrato inteiro (não dependem do período). Contratos do James são vendas do próprio cliente; o financeiro é dele.</p>
+      </div>
+    </div>
 
+    <!-- cargas -->
+    <div data-v="cargas" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end">
+          <h3 style="font-size:17px">Cargas de saída</h3>
+          <label class="fld">Procurar placa<input id="fPl" placeholder="Ex.: JZI5H50" style="min-width:180px"></label>
+        </div>
+        <div class="tw" style="margin-top:10px"><table class="stk"><thead><tr><th>Data</th><th>Hora</th><th>Placa</th><th>Contrato</th><th class="n">Peso líq. (kg)</th><th class="n">Sacos</th><th class="n">Inteiro %</th><th class="n">Umidade %</th><th class="n">Valor</th><th>Pago?</th></tr></thead><tbody id="tbC"></tbody><tfoot id="tfC"></tfoot></table></div>
+      </div>
+    </div>
+
+    <!-- entradas -->
+    <div data-v="entradas" hidden>
+      <div class="card">
+        <h3 style="font-size:17px">Arroz que chegou da lavoura, por dia</h3>
+        <p class="nota" style="margin:4px 0 0">Sacos verdes (como chegaram, antes de limpar e secar).</p>
+        <div class="chart" style="margin-top:12px"><div class="bars" id="barsEnt"></div><div class="xlab" id="xEnt"></div></div>
+        <div class="chips"><span><i style="background:var(--jc)"></i>João Carlos</span><span><i style="background:var(--jm)"></i>James / Vicente</span></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="tw"><table class="stk"><thead><tr><th>Data</th><th>Cliente</th><th class="n">Cargas</th><th class="n">Sacos verdes</th><th class="n">Limpo e seco</th><th class="n">Perda %</th></tr></thead><tbody id="tbE"></tbody><tfoot id="tfE"></tfoot></table></div>
+      </div>
+    </div>
+
+    <!-- financeiro -->
+    <div data-v="financeiro" hidden>
+      <div class="card">
+        <h3 style="font-size:17px">Faturado e recebido por contrato <span style="font-weight:500;color:var(--mut)">· vendas do João Carlos</span></h3>
+        <div class="chips" style="margin:6px 0 12px"><span><i style="background:var(--verde)"></i>Recebido</span><span><i style="background:var(--vermelho)"></i>Falta receber</span><span><i style="background:#c9d7ea"></i>Ainda vai faturar (falta carregar)</span></div>
+        <div class="hb" id="hbF"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="tw"><table class="stk"><thead><tr><th>Contrato</th><th>Situação</th><th class="n">R$/saco</th><th class="n">Faturado</th><th class="n">Recebido</th><th class="n">Falta receber</th><th class="n">Vai faturar</th><th class="n">SENAR</th></tr></thead><tbody id="tbF"></tbody><tfoot id="tfF"></tfoot></table></div>
+        <p class="nota">Faturado = sacos carregados × preço. "Vai faturar" = sacos que faltam carregar nos contratos abertos × preço.</p>
+      </div>
+    </div>
+
+    <!-- conferência -->
+    <div data-v="conferencia" hidden>
+      <div class="card">
+        <h3 style="font-size:17px">Pontos para conferir</h3>
+        <p class="nota" style="margin:4px 0 12px">O painel compara a 1ª aba (resumo) com as abas de cada contrato. Onde não bate, aparece aqui.</p>
+        <div class="grid" id="alertas"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3 style="font-size:17px">Estoque por cliente: 1ª aba × abas dos contratos</h3>
+        <div class="tw" style="margin-top:10px"><table class="stk"><thead><tr><th>Cliente</th><th>Campo</th><th class="n">1ª aba</th><th class="n">Abas</th><th class="n">Diferença</th></tr></thead><tbody id="tbR"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="rod">—</footer>
 </main>
-<style>
-.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px}
-.gate[hidden]{display:none}
-.gbox{width:min(100%,400px);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:10px;padding:24px;display:grid;gap:12px}
-.gbox h2{margin:0;font-size:22px}.gbox p{margin:0;color:var(--mut);font-size:14px}
-.gbox input[type=password]{min-height:48px;font-size:18px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 12px;letter-spacing:.1em}
-.gbox .err{color:var(--red);font-size:14px;margin:0}
-</style>
+
 <div class="gate" id="gate" hidden>
   <form class="gbox" id="gForm">
-    <h2>BI Arroz 25/26 · Terra Brasil</h2>
-    <p id="gTxt">Digite o código de acesso.</p>
+    <div class="ic" aria-hidden="true">🌾</div>
+    <h2>Arroz Safra 25/26 · Terra Brasil</h2>
+    <p id="gTxt">Digite o código de acesso para ver o painel.</p>
     <input type="password" id="gCod" autocomplete="current-password" aria-label="Código de acesso" required>
     <label class="chk"><input type="checkbox" id="gLem" checked> Lembrar neste aparelho</label>
-    <p class="err" id="gErr" hidden>Código incorreto.</p>
+    <p class="err" id="gErr" hidden>Código incorreto. Tente de novo.</p>
     <button class="btn" type="submit">Entrar</button>
   </form>
 </div>
-<div id="tipG" class="tip" hidden></div>
+<div class="tip" id="tip" hidden></div>
 
 <script>
 {
 const $ = (id) => document.getElementById(id);
-const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const sc = (v) => nf2.format(v || 0), sc0 = (v) => nf0.format(v || 0), rs = (v) => 'R$ ' + nf2.format(v || 0), rs0 = (v) => 'R$ ' + nf0.format(v || 0);
-const dBR = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : (s || ''));
-const dDM = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const sc = (v) => nf0.format(Math.round(v || 0));
+const sc2 = (v) => nf2.format(v || 0);
+const rs = (v) => 'R$ ' + nf2.format(v || 0);
+const rs0 = (v) => 'R$ ' + nf0.format(Math.round(v || 0));
+const rsK = (v) => Math.abs(v) >= 1e6 ? 'R$ ' + nf1.format(v / 1e6) + ' mi' : Math.abs(v) >= 1e3 ? 'R$ ' + nf0.format(v / 1e3) + ' mil' : rs0(v);
+const kSc = (v) => v >= 1000 ? nf1.format(v / 1000) + 'k' : nf0.format(v);
+const pc = (v) => nf0.format(v) + '%';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dBR = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : (s || '—'));
+const dDM = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+const DS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const dt = (s) => new Date(s + 'T12:00:00Z');
+const iso = (d) => d.toISOString().slice(0, 10);
+const addD = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const diaExt = (s) => { const d = dt(s); return DS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' de ' + MS[d.getUTCMonth()]; };
 const CLI = ['JOÃO CARLOS', 'JAMES / VICENTE'];
-const nome = (c) => (c === 'JOÃO CARLOS' ? 'João Carlos' : 'James');
+const NOME = { 'JOÃO CARLOS': 'João Carlos', 'JAMES / VICENTE': 'James / Vicente' };
+const COR = { 'JOÃO CARLOS': 'var(--jc)', 'JAMES / VICENTE': 'var(--jm)' };
+const soma = (a, f) => a.reduce((t, x) => t + (+f(x) || 0), 0);
+const dataOk = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && s >= '2025-06-01' && s <= addD(hojeISO(), 1);
 
-let DATA = null;
-const S = { cli: '', ini: '', fim: '', k: '', q: '', semPg: false };
-try { const m = JSON.parse(localStorage.getItem('bi-arroz-filtros') || '{}'); Object.assign(S, { cli: m.cli || '', ini: m.ini || '', fim: m.fim || '' }); } catch (e) {}
-const salvaFiltros = () => { try { localStorage.setItem('bi-arroz-filtros', JSON.stringify({ cli: S.cli, ini: S.ini, fim: S.fim })); } catch (e) {} };
+let D = null;
+const H = { cli: '', passo: 3, jan: 30 };
+const F = { cli: '', k: '', ini: '', fim: '', aba: 'dia', dia: '', pl: '' };
 
-const noPeriodo = (d) => (!S.ini && !S.fim) || (!!d && (!S.ini || d >= S.ini) && (!S.fim || d <= S.fim));
-const doCli = (c) => !S.cli || c === S.cli;
-const semana = (d) => { const t = new Date(d + 'T12:00:00Z'); const w = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - w); return t.toISOString().slice(0, 10); };
+/* ---------- dica flutuante ---------- */
+const tip = $('tip');
+function mostraTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8); const y = Math.max(8, ev.clientY - tip.offsetHeight - 12); tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+document.addEventListener('pointermove', (e) => { const t = e.target.closest('[data-tip]'); if (t) mostraTip(e, t.dataset.tip); else tip.hidden = true; });
+document.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
 
-function resumo() {
-  const B = DATA.balanco, C = DATA.contratos;
-  const saldo = (c) => (B.find((b) => b.cliente === c && b.tipo === 'saldo') || { sacos: 0 }).sacos;
-  const carregar = (c) => C.filter((x) => x.cliente === c && x.status === 'Aberto').reduce((a, x) => a + (x.saldo_carregar_sc || 0), 0);
-  const jc = C.filter((x) => x.cliente === 'JOÃO CARLOS'); const sum = (k) => jc.reduce((a, x) => a + (x[k] || 0), 0);
-  const o = {};
-  for (const c of CLI) o[c] = { saldo: saldo(c), carregar: carregar(c), livre: saldo(c) - carregar(c) };
-  o.fin = { faturado: sum('faturado'), recebido: sum('recebido'), a_receber: sum('saldo_receber'), a_faturar: sum('a_faturar'), senar: sum('senar'), senar_ret: sum('senar_retido') };
-  return o;
-}
-
-function rGeral() {
-  const R = resumo(); const sel = S.cli ? [S.cli] : CLI;
-  const tot = (k) => sel.reduce((a, c) => a + R[c][k], 0);
-  $('bigK').textContent = S.cli ? 'Saldo armazenado — ' + nome(S.cli) : 'Saldo armazenado total';
-  $('bigV').textContent = sc(tot('saldo'));
-  const tt = tot('saldo') || 1;
-  $('bigCli').innerHTML = sel.map((c) => `<div class="r"><span>${nome(c) === 'James' ? 'James / Vicente' : 'João Carlos'}</span><b class="num">${sc(R[c].saldo)}</b><div class="t"><i style="width:${Math.max(0, (R[c].saldo / tt) * 100)}%"></i></div><small>${sc(R[c].carregar)} sc a carregar · ${sc(R[c].livre)} sc livres</small></div>`).join(''); $('bigC').textContent = sc(tot('carregar')); $('bigL').textContent = sc(tot('livre'));
-  const cg = DATA.cargas.filter((x) => doCli(x.c) && noPeriodo(x.d));
-  const ret = cg.reduce((a, x) => a + x.sc, 0), fat = cg.reduce((a, x) => a + x.v, 0), rec = cg.reduce((a, x) => a + x.r, 0);
-  const per = S.ini || S.fim ? 'no período' : 'na safra';
-  const strips = [];
-  if (!S.cli || S.cli === 'JOÃO CARLOS') {
-    strips.push(['A receber (João Carlos)', rs(R.fin.a_receber), `inclui ${rs(R.fin.senar_ret)} de SENAR que alguns compradores descontam no pagamento`, R.fin.a_receber > 1000]);
-    strips.push(['A faturar nos contratos abertos', rs0(R.fin.a_faturar), `${sc(R['JOÃO CARLOS'].carregar)} sc ainda a carregar × preço de cada contrato`]);
-    strips.push([`Faturado ${per}`, rs0(fat), `${cg.filter((x) => x.c === 'JOÃO CARLOS').length} cargas do João Carlos`]);
-    strips.push([`Recebido ${per}`, rs0(rec), `SENAR 0,2% da safra: ${rs(R.fin.senar)}`]);
-  }
-  if (!S.cli || S.cli === 'JAMES / VICENTE') strips.push(['James — saldo e livre após contratos', sc(R['JAMES / VICENTE'].saldo) + ' sc', (R['JAMES / VICENTE'].livre >= 0 ? `${sc(R['JAMES / VICENTE'].livre)} sc livres` : `faltam ${sc(-R['JAMES / VICENTE'].livre)} sc`) + ` para completar ${sc(R['JAMES / VICENTE'].carregar)} sc dos contratos abertos`]);
-  strips.push([`Retirado ${per}`, sc(ret) + ' sc', `${cg.length} cargas`]);
-  $('strips').innerHTML = strips.map(([k, v, s, al]) => `<div class="strip${al ? ' al' : ''}"><span class="k">${esc(k)}</span><span class="v num">${esc(v)}</span><span class="s">${esc(s)}</span></div>`).join('');
-  const jc = R['JOÃO CARLOS'], jm = R['JAMES / VICENTE'];
-  $('lead').innerHTML = S.cli === 'JAMES / VICENTE'
-    ? `O James tem <b>${sc(jm.saldo)} sc</b> armazenados e <b>${sc(jm.carregar)} sc</b> ainda a carregar nos contratos abertos: ` + (jm.livre >= 0 ? `sobram <b>${sc(jm.livre)} sc</b> livres.` : `<b class="red">faltam ${sc(-jm.livre)} sc</b> para completar.`)
-    : `Do saldo do João Carlos (<b>${sc(jc.saldo)} sc</b>), <b>${sc(jc.carregar)} sc</b> já estão vendidos em contratos abertos e <b>${sc(jc.livre)} sc</b> estão livres para venda. Falta receber <b>${rs(R.fin.a_receber)}</b> das cargas feitas e os contratos abertos ainda vão faturar <b>${rs0(R.fin.a_faturar)}</b>.`;
-  // cascatas
-  $('wfs').innerHTML = sel.map((c) => {
-    const rows = DATA.balanco.filter((b) => b.cliente === c).sort((a, b) => a.ordem - b.ordem);
-    let cur = 0; const bars = rows.map((r) => { let a, b; if (['entrada', 'subtotal', 'saldo'].includes(r.tipo)) { a = 0; b = r.sacos; cur = b; } else { a = cur; b = cur + r.sacos; cur = b; } return { r, a: Math.min(a, b), b: Math.max(a, b) }; });
-    const max = Math.max(...bars.map((x) => x.b), 1);
-    const cls = { desconto: 'd', credito: 'c', saida: 's', saldo: 'tot', subtotal: '', entrada: '' };
-    return `<div class="card"><h3>${c === 'JOÃO CARLOS' ? 'João Carlos da Costa — Faz. Terra Brasil' : 'James Mafra / Vicente Ceolin — Faz. Talismã'}</h3><div class="wf">${bars.map((x) =>
-      `<div class="r ${cls[x.r.tipo] || ''}"><span class="lab">${esc(x.r.etapa)}</span><span class="val num">${x.r.tipo === 'credito' ? '+' : ''}${sc(x.r.sacos)}</span><div class="trk"><span style="left:${(x.a / max) * 100}%;width:${Math.max(0.4, ((x.b - x.a) / max) * 100)}%"></span></div></div>`).join('')}</div></div>`;
+/* ---------- gráfico de colunas (empilhado por cliente) ---------- */
+function colunas(elB, elX, dias, opt = {}) {
+  // dias: [{d, partes:{cli:valor}, total, rot}]
+  const max = Math.max(1, ...dias.map((x) => x.total));
+  const n = dias.length;
+  const passoRot = n > 45 ? Math.ceil(n / 15) : n > 20 ? 2 : 1;
+  elB.innerHTML = dias.map((x, i) => {
+    const partes = CLI.filter((c) => x.partes[c]).map((c) => `<span style="height:${(x.partes[c] / max) * 100}%;background:${COR[c]}"></span>`).join('');
+    const det = CLI.filter((c) => x.partes[c]).map((c) => `${NOME[c]}: <b>${sc(x.partes[c])} sc</b>`).join('<br>');
+    const lb = opt.rotTopo && x.total && (n <= 20 || x.total === max) ? `<span class="lb" style="bottom:calc(${(x.total / max) * 100}% + 3px)">${kSc(x.total)}</span>` : '';
+    return `<div class="col${opt.sel && x.d === opt.sel ? ' on' : ''}" data-d="${x.d}" data-tip="${esc(x.rot || '')}<br>${det || 'sem carga'}${x.extra ? '<br>' + x.extra : ''}">${partes}${lb}</div>`;
   }).join('');
-  // semanas
-  const ent = DATA.entradas.filter((x) => doCli(x.c) && noPeriodo(x.d));
-  barras('figE', 'legE', agrupa(ent, (x) => semana(x.d), 'verde'), dDM, 'Semana de ');
-  barras('figS', 'legS', agrupa(cg, (x) => semana(x.d), 'sc'), dDM, 'Semana de ');
+  if (opt.media) {
+    const v = dias.filter((x) => x.total); const m = v.length ? soma(v, (x) => x.total) / v.length : 0;
+    if (m) { const ln = document.createElement('div'); ln.className = 'media'; ln.style.bottom = (m / max) * (elB.clientHeight - 24) + 'px'; ln.innerHTML = `<em>média ${sc(m)} sc</em>`; elB.appendChild(ln); }
+  }
+  elX.innerHTML = dias.map((x, i) => `<span>${i % passoRot === 0 ? esc(x.x) : ''}</span>`).join('');
+  if (opt.onClick) elB.onclick = (e) => { const c = e.target.closest('.col'); if (c) opt.onClick(c.dataset.d); };
 }
 
-function agrupa(rows, keyFn, campo) {
-  const m = new Map();
-  for (const x of rows) { if (!x.d) continue; const k = keyFn(x); const o = m.get(k) || { k, 'JOÃO CARLOS': 0, 'JAMES / VICENTE': 0 }; o[x.c] += x[campo]; m.set(k, o); }
-  return [...m.values()].sort((a, b) => a.k.localeCompare(b.k));
+/* ---------- dados derivados ---------- */
+const cargasOk = () => D.cargas.filter((c) => dataOk(c.d));
+function porDia(lista) { const m = {}; for (const c of lista) { (m[c.d] ||= { d: c.d, partes: {}, total: 0, n: 0 }); m[c.d].partes[c.c] = (m[c.d].partes[c.c] || 0) + c.sc; m[c.d].total += c.sc; m[c.d].n++; } return m; }
+function serieDias(m, ini, fim) { const out = []; for (let d = ini; d <= fim; d = addD(d, 1)) out.push(m[d] ? { ...m[d] } : { d, partes: {}, total: 0, n: 0 }); return out; }
+function balanco(cli) {
+  const B = D.balanco.filter((b) => !cli || b.cliente === cli);
+  const g = { verde: 0, limpeza: 0, ajuste: 0, saiu: 0, quebra: 0, saldo: 0, ls: 0 };
+  for (const b of B) {
+    const e = (b.etapa || '').toLowerCase();
+    if (b.tipo === 'entrada') g.verde += b.sacos;
+    else if (b.tipo === 'subtotal') g.ls += b.sacos;
+    else if (b.tipo === 'saldo') g.saldo += b.sacos;
+    else if (b.tipo === 'saida') g.saiu += -b.sacos;
+    else if (e.includes('impureza') || e.includes('umidade')) g.limpeza += -b.sacos;
+    else if (e.includes('quebra')) g.quebra += -b.sacos;
+  }
+  g.ajuste = g.saldo - (g.ls - g.saiu - g.quebra);
+  return g;
 }
-const CHARTS = {};
-function barras(figId, legId, rows, fmtK, pref) {
-  const sel = S.cli ? [S.cli] : CLI; const cor = { 'JOÃO CARLOS': 'var(--jc)', 'JAMES / VICENTE': 'var(--jm)' };
-  $(legId).innerHTML = sel.map((c) => `<span><i style="background:${cor[c]}"></i>${nome(c)}</span>`).join('');
-  CHARTS[figId] = () => {
-    const fig = $(figId), svg = fig.querySelector('svg'); const W = fig.clientWidth, H = fig.clientHeight; if (!W) return;
-    if (!rows.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--mut)" font-size="13">Sem movimento no período</text>`; return; }
-    const m = { t: 8, r: 4, b: 24, l: W < 520 ? 38 : 50 }; const iw = W - m.l - m.r, ih = H - m.t - m.b;
-    const max = Math.max(...rows.map((r) => sel.reduce((a, c) => a + r[c], 0)), 1);
-    const rough = max / 4, mag = Math.pow(10, Math.floor(Math.log10(rough))); const step = [1, 2, 2.5, 5, 10].map((f) => f * mag).find((v) => v >= rough); const top = step * Math.ceil(max / step); const nt = Math.round(top / step);
-    const y = (v) => m.t + ih - (v / top) * ih; const bw = iw / rows.length;
-    const kf = (v) => (v >= 1000 ? nf1.format(v / 1000).replace(',0', '') + ' mil' : nf0.format(v));
-    let s = '';
-    for (let i = 0; i <= nt; i++) { const v = step * i; s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${kf(v)}</text>`; }
-    const every = Math.ceil(rows.length / Math.max(2, Math.floor(iw / (W < 520 ? 44 : 52))));
-    rows.forEach((r, i) => {
-      let acc = 0; const x = m.l + i * bw + bw * 0.12, w = Math.max(1, bw * 0.76);
-      for (const c of sel) { const v = r[c]; if (v > 0) s += `<rect x="${x}" y="${y(acc + v)}" width="${w}" height="${Math.max(0, y(acc) - y(acc + v))}" fill="${cor[c]}" data-i="${i}" data-c="${esc(c)}"/>`; acc += v; }
-      if (i % every === 0) s += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--mut)">${fmtK(r.k)}</text>`;
-    });
-    svg.innerHTML = s;
-    svg.onpointermove = (ev) => { const t = ev.target.closest('rect'); const tip = $('tipG'); if (!t) { tip.hidden = true; return; } const r = rows[+t.dataset.i];
-      tip.textContent = `${pref}${dBR(r.k)} · ${nome(t.dataset.c)}: ${sc(r[t.dataset.c])} sc`; tip.hidden = false;
-      const x = Math.min(ev.pageX + 12, document.documentElement.clientWidth + window.scrollX - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = ev.pageY + 14 + 'px'; };
-    svg.onpointerleave = () => { $('tipG').hidden = true; };
-  };
-  CHARTS[figId]();
+
+/* ================= PARTE 1 ================= */
+function rManchete() {
+  const cs = cargasOk(); const m = porDia(cs); const dias = Object.keys(m).sort();
+  const ult = dias[dias.length - 1]; if (!ult) { $('mTit').textContent = 'Nenhuma carga de saída lançada ainda.'; return; }
+  const x = m[ult]; const hoje = hojeISO();
+  const quando = ult === hoje ? 'Hoje' : ult === addD(hoje, -1) ? 'Ontem' : 'No dia ' + dBR(ult);
+  $('mTit').innerHTML = `${quando} saíram <b>${sc(x.total)} sacos</b> em <b>${x.n} caminh${x.n === 1 ? 'ão' : 'ões'}</b>.`;
+  const ant = dias.filter((d) => d < ult).slice(-20); const med = ant.length ? soma(ant, (d) => m[d].total) / ant.length : 0;
+  const cmp = med ? (x.total >= med ? `acima da média dos dias de carga (${sc(med)} sc)` : `abaixo da média dos dias de carga (${sc(med)} sc)`) : '';
+  const ks = [...new Set(cs.filter((c) => c.d === ult).map((c) => c.k))];
+  const tot = balanco('');
+  $('mSub').innerHTML = `${ult !== hoje ? 'Último dia com carga: ' + diaExt(ult) + '. ' : ''}Foi ${cmp}. Contrato${ks.length > 1 ? 's' : ''}: ${ks.map(esc).join(', ')}.<br>Na safra toda já saíram <b>${sc(tot.saiu)} sacos</b> e ainda estão guardados <b>${sc(tot.saldo)} sacos</b>.`;
+  $('mVer').onclick = () => { F.dia = ult; abreAba('dia'); $('detalhes').scrollIntoView({ behavior: 'smooth' }); };
 }
-const ro = new ResizeObserver((es) => { for (const e of es) { const f = CHARTS[e.target.id]; if (f) f(); } });
-['figE', 'figS', 'figD'].forEach((id) => ro.observe($(id)));
 
+const PASSOS = [
+  { em: '🚜', t: 'Chegou da lavoura', cls: 'p1', k: 'verde', s: () => 'sacos verdes (como vieram do campo)',
+    ex: (g) => `<b>Arroz verde</b> é o arroz do jeito que chegou da lavoura: com sujeira (impureza) e água (umidade). Pesa mais do que o arroz pronto. Entraram <b>${sc(g.verde)} sacos verdes</b>.` },
+  { em: '🧹', t: 'Limpeza e secagem', cls: 'p2', k: 'limpeza', neg: true, s: (g) => `ficou ${sc(g.ls)} sc limpo e seco`,
+    ex: (g) => `Na limpeza sai a sujeira e no secador sai a água. Por isso o peso cai: foram descontados <b>${sc(g.limpeza)} sacos</b> (${pc(g.verde ? (g.limpeza / g.verde) * 100 : 0)} do verde). Sobrou <b>${sc(g.ls)} sacos limpos e secos</b>, que é o arroz de verdade do cliente.` },
+  { em: '🚚', t: 'Já saiu (vendido)', cls: 'p3', k: 'saiu', neg: true, s: (g) => `${pc(g.ls ? (g.saiu / g.ls) * 100 : 0)} do limpo e seco`,
+    ex: (g) => `São os caminhões que já carregaram e saíram da unidade. Somando todas as cargas: <b>${sc(g.saiu)} sacos</b>. Veja dia a dia no gráfico e nos detalhes mais abaixo.` },
+  { em: '🏠', t: 'Ainda guardado', cls: 'p4', k: 'saldo', s: (g) => `quebra técnica: ${sc(g.quebra)} sc`,
+    ex: (g) => `É o que continua no armazém: <b>${sc(g.saldo)} sacos</b>. A conta é: limpo e seco − já saiu − <b>quebra técnica</b> (perda natural de peso do arroz guardado, ${sc(g.quebra)} sc)${Math.abs(g.ajuste) > 1 ? ` ${g.ajuste > 0 ? '+' : '−'} ${sc(Math.abs(g.ajuste))} sc de serviços (secagem 9% e armazenagem/expedição do James, que viram arroz do João Carlos)` : ''}.` },
+];
+function rCaminho() {
+  const g = balanco(H.cli);
+  $('caminho').innerHTML = PASSOS.map((p, i) => `<button type="button" class="passo ${p.cls}${H.passo === i ? ' on' : ''}" data-i="${i}">
+    <div class="em" aria-hidden="true">${p.em}</div><div class="t">${p.t}</div>
+    <div class="v num">${p.neg ? '−' : ''}${sc(g[p.k])} <small>sacos</small></div><div class="s">${p.s(g)}</div></button>`).join('');
+  $('explica').innerHTML = '💡 ' + PASSOS[H.passo].ex(g);
+  document.querySelectorAll('#segH button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === H.cli)));
+}
+$('caminho').addEventListener('click', (e) => { const b = e.target.closest('.passo'); if (!b) return; H.passo = +b.dataset.i; rCaminho(); });
+$('segH').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; H.cli = b.dataset.c; rCaminho(); rSilo(); });
 
-// ---------- carregamento do dia ----------
-const PAL = ['#e8251a', '#1f6fd1', '#f2a900', '#2e9e5b', '#8e44ad', '#00a3a3', '#d35400', '#6d4c41', '#c2185b', '#455a64'];
-const corK = (() => { const m = new Map(); return (k) => { if (!m.has(k)) m.set(k, PAL[m.size % PAL.length]); return m.get(k); }; })();
-const diaNome = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
-let DIA = '', selTk = -1;
-const diasCom = () => [...new Set(DATA.cargas.filter((x) => doCli(x.c) && x.d).map((x) => x.d))].sort();
+function rSilo() {
+  const vals = CLI.map((c) => ({ c, v: Math.max(0, balanco(c).saldo), ls: balanco(c).ls }));
+  const mostra = H.cli ? vals.filter((x) => x.c === H.cli) : vals;
+  const tot = soma(mostra, (x) => x.v), cap = soma(mostra, (x) => x.ls) || 1;
+  const frac = Math.min(1, tot / cap);
+  const topo = 40, base = 200, alt = base - topo;
+  let y = base, rects = '';
+  for (const x of mostra) { const h = (x.v / cap) * alt; y -= h; rects += `<rect x="20" y="${y}" width="120" height="${h}" fill="${x.c === 'JOÃO CARLOS' ? '#2f7d4f' : '#c48a12'}"/>`; }
+  $('silo').innerHTML = `<defs><clipPath id="cp"><path d="M20 40 L80 8 L140 40 L140 200 Q140 210 130 210 L30 210 Q20 210 20 200 Z"/></clipPath></defs>
+    <path d="M20 40 L80 8 L140 40 L140 200 Q140 210 130 210 L30 210 Q20 210 20 200 Z" fill="#eceae3"/>
+    <g clip-path="url(#cp)">${rects}</g>
+    <path d="M20 40 L80 8 L140 40 L140 200 Q140 210 130 210 L30 210 Q20 210 20 200 Z" fill="none" stroke="#1d2a22" stroke-width="3"/>
+    <line x1="20" y1="40" x2="140" y2="40" stroke="#1d2a22" stroke-width="2"/>
+    <text x="80" y="${Math.max(62, base - frac * alt - 8)}" text-anchor="middle" font-size="22" font-weight="800" fill="${frac > .25 ? '#fff' : '#1d2a22'}" ${frac > .25 ? `transform="translate(0,30)"` : ''}>${pc(frac * 100)}</text>`;
+  $('siloLeg').innerHTML = mostra.map((x) => `<div class="l"><i class="sw" style="background:${COR[x.c]}"></i><div><b class="num">${sc(x.v)} sc</b><span>${NOME[x.c]}</span></div></div>`).join('') +
+    `<div class="l"><i class="sw" style="background:#eceae3;border:1px solid #c8c3b6"></i><div><span>Silo cheio = todo o arroz limpo e seco que entrou (${sc(cap)} sc). Ainda resta <b>${pc(frac * 100)}</b> dele.</span></div></div>`;
+}
+
+function rAbertos() {
+  const ab = D.contratos.filter((c) => c.status === 'Aberto' && c.contrato_sc);
+  if (!ab.length) { $('abertos').innerHTML = '<p class="nota">Nenhum contrato aberto.</p>'; return; }
+  $('abertos').innerHTML = ab.map((c) => {
+    const p = Math.min(100, (c.retirado_sc / c.contrato_sc) * 100);
+    const falta = Math.max(0, c.contrato_sc - c.retirado_sc);
+    const pass = c.retirado_sc - c.contrato_sc;
+    const tag = falta <= 0.5 ? (c.saldo_receber > 1 ? '<span class="tag ou">carregado · falta receber</span>' : '<span class="tag ok">concluído</span>') : '<span class="tag">carregando</span>';
+    const din = c.preco_sc ? `<span>Recebido <b>${rsK(c.recebido)}</b>${c.saldo_receber > 1 ? ` · falta receber <b class="red">${rsK(c.saldo_receber)}</b>` : ''}</span>` : '<span>Venda do próprio cliente</span>';
+    return `<div class="ctr"><div class="cab"><div class="nm">${esc(c.contrato)}<small>${NOME[c.cliente]}</small> ${tag}</div><div class="pc num">${pc(p)}</div></div>
+      <div class="trilho" data-tip="${sc(c.retirado_sc)} de ${sc(c.contrato_sc)} sacos"><i style="width:${p}%;background:${COR[c.cliente]}"></i><span class="cam" style="left:${Math.max(6, p)}%">🚚</span><span class="meta" aria-hidden="true">🏁</span></div>
+      <div class="rod"><span>Carregado <b>${sc(c.retirado_sc)}</b> de ${sc(c.contrato_sc)} sc</span><span>${falta > 0.5 ? `Falta <b>${sc(falta)} sc</b> (~${Math.ceil(falta / 600)} caminhões)` : pass > 0.5 ? `Passou <b>${sc(pass)} sc</b> do contrato` : 'Contrato completo'}</span>${din}</div></div>`;
+  }).join('');
+}
+
+function rDinheiro() {
+  const v = D.contratos.filter((c) => c.cliente === 'JOÃO CARLOS' && c.preco_sc);
+  const rec = soma(v, (c) => c.recebido), falta = soma(v, (c) => Math.max(0, c.saldo_receber)), fut = soma(v, (c) => c.a_faturar);
+  const tot = rec + falta + fut || 1; const R = 46, C = 2 * Math.PI * R;
+  let acc = 0; const seg = (val, cor) => { const l = (val / tot) * C; const s = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${cor}" stroke-width="18" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-acc}" transform="rotate(-90 60 60)"/>`; acc += l; return s; };
+  $('donut').innerHTML = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="#eceae3" stroke-width="18"/>` + seg(rec, '#2f7d4f') + seg(falta, '#c0392b') + seg(fut, '#c9d7ea') +
+    `<text x="60" y="57" text-anchor="middle" font-size="15" font-weight="800" fill="#1d2a22">${pc((rec / tot) * 100)}</text><text x="60" y="73" text-anchor="middle" font-size="9.5" fill="#5f6b63">recebido</text>`;
+  $('dinLeg').innerHTML = `<div class="leg">
+    <div class="l"><i class="sw" style="background:#2f7d4f"></i><div><b class="num">${rsK(rec)}</b><span>Já recebido</span></div></div>
+    <div class="l"><i class="sw" style="background:#c0392b"></i><div><b class="num">${rsK(falta)}</b><span>Falta receber de cargas que já saíram</span></div></div>
+    <div class="l"><i class="sw" style="background:#c9d7ea"></i><div><b class="num">${rsK(fut)}</b><span>Ainda vai faturar (arroz vendido que falta carregar)</span></div></div></div>`;
+}
+
+function rBarrasDia() {
+  const m = porDia(cargasOk()); const dias = Object.keys(m).sort(); if (!dias.length) return;
+  const fim = dias[dias.length - 1]; const ini = H.jan ? addD(fim, -(H.jan - 1)) : dias[0];
+  let serie = serieDias(m, ini, fim);
+  if (!H.jan) { // safra toda: agrupa por semana
+    const w = {}; for (const x of serie) { const d = dt(x.d); const s = iso(new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * 864e5)); (w[s] ||= { d: s, partes: {}, total: 0, n: 0 }); for (const c in x.partes) w[s].partes[c] = (w[s].partes[c] || 0) + x.partes[c]; w[s].total += x.total; w[s].n += x.n; }
+    serie = Object.values(w).sort((a, b) => (a.d < b.d ? -1 : 1)).map((x) => ({ ...x, x: dDM(x.d), rot: 'Semana de ' + dBR(x.d) + ` · ${x.n} caminhões` }));
+  } else serie = serie.map((x) => ({ ...x, x: dDM(x.d), rot: diaExt(x.d) + (x.n ? ` · ${x.n} caminh${x.n === 1 ? 'ão' : 'ões'}` : '') }));
+  colunas($('barsDia'), $('xDia'), serie, { media: !!H.jan, rotTopo: true, onClick: (d) => { if (!H.jan) return; F.dia = d; abreAba('dia'); $('detalhes').scrollIntoView({ behavior: 'smooth' }); } });
+  document.querySelectorAll('#segJan button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.n === H.jan)));
+}
+$('segJan').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; H.jan = +b.dataset.n; rBarrasDia(); });
+
+/* ================= PARTE 2 ================= */
+const noF = (c) => (!F.cli || c.c === F.cli) && (!F.k || c.k === F.k) && (!F.ini || c.d >= F.ini) && (!F.fim || c.d <= F.fim);
+function rFiltros() {
+  const ks = D.contratos.filter((c) => !F.cli || c.cliente === F.cli);
+  const sel = $('fK'); const atual = F.k;
+  sel.innerHTML = '<option value="">Todos os contratos</option>' + CLI.filter((c) => !F.cli || c === F.cli).map((c) => `<optgroup label="${NOME[c]}">${ks.filter((k) => k.cliente === c).map((k) => `<option value="${esc(k.contrato)}"${k.contrato === atual ? ' selected' : ''}>${esc(k.contrato)}${k.status === 'Aberto' ? ' (aberto)' : ''}</option>`).join('')}</optgroup>`).join('');
+  if (atual && !ks.some((k) => k.contrato === atual)) F.k = '';
+  $('fCli').value = F.cli; $('fIni').value = F.ini; $('fFim').value = F.fim;
+  const p = []; p.push(F.cli ? NOME[F.cli] : 'todos os clientes'); if (F.k) p.push(F.k); p.push(F.ini || F.fim ? `de ${F.ini ? dBR(F.ini) : 'início'} até ${F.fim ? dBR(F.fim) : 'hoje'}` : 'safra toda');
+  $('fRes').innerHTML = 'Mostrando: <b>' + p.map(esc).join(' · ') + '</b>';
+}
+function rKpis() {
+  const cs = cargasOk().filter(noF);
+  const tot = soma(cs, (c) => c.sc), dias = new Set(cs.map((c) => c.d)).size;
+  const val = soma(cs, (c) => c.v), rec = soma(cs, (c) => c.r);
+  const pk = soma(cs, (c) => c.pk), inte = pk ? soma(cs, (c) => (c.in || 0) * c.pk) / pk : 0;
+  $('kpis').innerHTML = [
+    ['Sacos que saíram', sc(tot), `${cs.length} caminhões em ${dias} dia(s)`, ''],
+    ['Média por dia de carga', sc(dias ? tot / dias : 0), `${nf1.format(dias ? cs.length / dias : 0)} caminhões por dia`, 'ou'],
+    ['Faturado (João Carlos)', rsK(val), val ? `recebido ${rsK(rec)}` : 'sem vendas do João Carlos no filtro', 'az'],
+    ['Inteiro médio', inte ? nf2.format(inte) + '%' : '—', 'grãos inteiros (média ponderada pelo peso)', val - rec > 1 ? 'vm' : ''],
+  ].map(([t, v, s, cl]) => `<div class="kpi ${cl}"><div class="t">${t}</div><div class="v num">${v}</div><div class="s">${s}</div></div>`).join('');
+}
+
+function abreAba(t) {
+  F.aba = t;
+  document.querySelectorAll('#tabs .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === t)));
+  document.querySelectorAll('[data-v]').forEach((v) => (v.hidden = v.dataset.v !== t));
+  rAba();
+}
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) abreAba(b.dataset.t); });
+function rAba() { ({ dia: rDia, contratos: rContratos, cargas: rCargas, entradas: rEntradas, financeiro: rFin, conferencia: rConf })[F.aba](); }
+
+/* dia */
+function diasComCarga() { return [...new Set(cargasOk().filter((c) => (!F.cli || c.c === F.cli) && (!F.k || c.k === F.k)).map((c) => c.d))].sort(); }
 function rDia() {
-  const dias = diasCom();
-  if (!DIA || (!dias.includes(DIA) && !S.diaLivre)) DIA = dias[dias.length - 1] || DATA.ultima_data;
-  $('dSel').value = DIA || ''; $('dNome').textContent = DIA ? diaNome(DIA) : '—';
-  $('dPrev').disabled = !dias.some((d) => d < DIA); $('dNext').disabled = !dias.some((d) => d > DIA);
-  const hoje = DATA.cargas.filter((x) => x.d === DIA && doCli(x.c)).sort((a, b) => (a.h || '').localeCompare(b.h || ''));
-  const scD = hoje.reduce((a, x) => a + x.sc, 0), pk = hoje.reduce((a, x) => a + (x.pk || 0), 0), fat = hoje.reduce((a, x) => a + x.v, 0);
-  const lsD = hoje.reduce((a, x) => a + x.ls, 0), inte = lsD ? hoje.reduce((a, x) => a + x.in * x.ls, 0) / lsD : 0;
-  const ant = dias.filter((d) => d < DIA).slice(-20);
-  const media = ant.length ? ant.reduce((a, d) => a + DATA.cargas.filter((x) => x.d === d && doCli(x.c)).reduce((s, x) => s + x.sc, 0), 0) / ant.length : 0;
-  const vs = media ? (scD / media - 1) * 100 : null;
-  const ent = DATA.entradas.filter((x) => x.d === DIA && doCli(x.c)).reduce((a, x) => a + x.verde, 0);
-  const K = [['Sacos carregados', sc(scD), `${nf1.format(pk / 1000)} t de peso líquido`, 'main'],
-    ['Caminhões', String(hoje.length), hoje.length ? `média ${sc(scD / hoje.length)} sc por caminhão` : 'nenhuma carga neste dia'],
-    ['Comparado à média', vs == null ? '—' : (vs >= 0 ? '+' : '') + nf0.format(vs) + '%', `média de ${sc(media)} sc nos ${ant.length} dias com carga anteriores`, vs == null ? '' : vs >= 0 ? 'up' : 'dn'],
-    ['Inteiro médio', lsD ? nf1.format(inte) + '%' : '—', 'ponderado pelos sacos'],
-    ['Faturado no dia (JC)', rs0(fat), hoje.filter((x) => x.c === 'JOÃO CARLOS' && x.v > 0 && !x.pg).length + ' carga(s) sem pagamento lançado']];
-  if (ent > 0) K.push(['Entrada no dia', sc(ent), 'sacos verdes recebidos']);
-  $('dKpis').innerHTML = K.map(([k, v, s, c]) => `<div class="kpi${c === 'main' ? ' main' : ''}"><p class="k">${esc(k)}</p><p class="v num${c === 'up' ? ' up' : c === 'dn' ? ' dn' : ''}">${esc(v)}</p><p class="s">${esc(s)}</p></div>`).join('');
-  const ks = [...new Set(hoje.map((x) => x.k))];
-  $('dLeg').innerHTML = ks.map((k) => `<span><i style="background:${corK(k)}"></i>${esc(k)}</span>`).join('') || '';
-  // pátio
-  CHARTS.dPatio = () => {
-    const fig = $('dPatio'), svg = fig.querySelector('svg'); const W = fig.clientWidth; if (!W) return;
-    if (!hoje.length) { fig.style.minHeight = '120px'; svg.innerHTML = `<text x="${W / 2}" y="60" text-anchor="middle" fill="var(--mut)" font-size="14">Nenhum caminhão carregado neste dia.</text>`; return; }
-    const mins = hoje.map((x) => { const [h, m] = (x.h || '12:00').split(':').map(Number); return h * 60 + m; });
-    const h0 = Math.min(6, Math.floor(Math.min(...mins) / 60)), h1 = Math.max(19, Math.ceil(Math.max(...mins) / 60));
-    const m = { l: 10, r: 10 }; const x = (t) => m.l + ((t - h0 * 60) / ((h1 - h0) * 60)) * (W - m.l - m.r);
-    const tw = (s) => Math.max(46, Math.min(W < 520 ? 70 : 96, 30 + s / 12)); const lanes = []; const pos = [];
-    hoje.forEach((c, i) => { const w = tw(c.sc); let cx = Math.min(Math.max(x(mins[i]) - w / 2, m.l), W - m.r - w); let L = lanes.findIndex((end) => cx > end + 6); if (L < 0) { L = lanes.length; lanes.push(0); } lanes[L] = cx + w; pos.push({ cx, w, L }); });
-    const laneH = 58, top = 26, H = top + lanes.length * laneH + 10; fig.style.minHeight = H + 'px';
-    let s = '';
-    for (let h = h0; h <= h1; h++) { const X = x(h * 60); if (W < 520 && h % 2) continue; s += `<line x1="${X}" x2="${X}" y1="18" y2="${H}" stroke="var(--line)" stroke-dasharray="${h % 6 ? '2 4' : ''}"/><text x="${X}" y="12" text-anchor="middle" font-size="11" fill="var(--mut)">${h}h</text>`; }
-    hoje.forEach((c, i) => {
-      const { cx, w, L } = pos[i]; const y = top + L * laneH; const col = corK(c.k); const cab = Math.max(14, w * 0.22), bw = w - cab - 2;
-      s += `<g class="tk${i === selTk ? ' sel' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.h + ' ' + c.p + ' ' + sc(c.sc) + ' sacos')}">
-        <rect class="cg" x="${cx}" y="${y}" width="${bw}" height="30" rx="3" fill="${col}"/>
-        <text x="${cx + bw / 2}" y="${y + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${nf0.format(c.sc)}</text>
-        <path d="M${cx + bw + 2} ${y + 30} v-20 q0 -6 6 -6 h${cab - 10} q4 0 4 6 v20 z" fill="var(--ink)"/>
-        <rect x="${cx + bw + 6}" y="${y + 8}" width="${Math.max(4, cab - 12)}" height="7" rx="1" fill="var(--bg)"/>
-        <circle cx="${cx + 9}" cy="${y + 33}" r="5" fill="var(--ink)"/><circle cx="${cx + bw - 9}" cy="${y + 33}" r="5" fill="var(--ink)"/><circle cx="${cx + bw + cab / 2 + 2}" cy="${y + 33}" r="5" fill="var(--ink)"/>
-        <text x="${cx}" y="${y + 50}" font-size="11" fill="var(--mut)">${esc(c.h || '')}</text></g>`;
-    });
-    svg.innerHTML = s;
-    const pick = (t) => { const g = t.closest('.tk'); if (!g) return; selTk = +g.dataset.i; for (const e of svg.querySelectorAll('.tk')) e.classList.toggle('sel', +e.dataset.i === selTk); for (const e of $('dCards').children) e.classList.toggle('sel', +e.dataset.i === selTk); const cd = $('dCards').querySelector(`[data-i="${selTk}"]`); if (cd) cd.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
-    svg.onclick = (ev) => pick(ev.target); svg.onkeydown = (ev) => { if (ev.key === 'Enter') pick(ev.target); };
-    svg.onpointermove = (ev) => { const g = ev.target.closest('.tk'); const tip = $('tipG'); if (!g) { tip.hidden = true; return; } const c = hoje[+g.dataset.i]; tip.textContent = `${c.h} · ${c.p} · ${c.k} · ${sc(c.sc)} sc`; tip.hidden = false; tip.style.left = Math.min(ev.pageX + 12, document.documentElement.clientWidth + scrollX - tip.offsetWidth - 8) + 'px'; tip.style.top = ev.pageY + 14 + 'px'; };
-    svg.onpointerleave = () => { $('tipG').hidden = true; };
-  };
-  CHARTS.dPatio();
-  // contratos no dia
-  $('dContr').innerHTML = ks.map((k) => {
-    const ct = DATA.contratos.find((c) => c.contrato === k) || {}; const all = DATA.cargas.filter((x) => x.k === k);
-    const campo = ct.cliente === 'JOÃO CARLOS' ? 'ls' : 'sc';
-    const antes = all.filter((x) => x.d && x.d < DIA).reduce((a, x) => a + x[campo], 0), noDia = all.filter((x) => x.d === DIA).reduce((a, x) => a + x[campo], 0);
-    const tot = ct.contrato_sc || 0; const base = Math.max(tot, antes + noDia) || 1; const falta = tot ? tot - antes - noDia : null;
-    const n = hoje.filter((x) => x.k === k).length;
-    return `<div class="crow"><b><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${corK(k)};margin-right:6px"></i>${esc(k)}</b><span class="num"><b>+${sc(noDia)} sc</b> · ${n} caminhão(ões)</span>
-      ${tot ? `<div class="pbar" role="img" aria-label="${esc(k)}: ${sc(antes)} antes, ${sc(noDia)} no dia, contrato ${sc(tot)}"><i class="a" style="width:${(antes / base) * 100}%"></i><i class="h" style="width:${(noDia / base) * 100}%"></i></div>
-      <span class="q">Contrato ${sc0(tot)} sc · até o dia anterior ${sc(antes)} · neste dia ${sc(noDia)} · ${falta >= 0 ? `faltam <b>${sc(falta)} sc</b>` : `<b class="bad">${sc(-falta)} sc acima do contrato</b>`}</span>`
-      : `<span class="q">${ct.status === 'Retirada' ? 'Retirada própria' : 'Contrato sem tamanho no quadro de abertos da 1ª aba'} · acumulado ${sc(antes + noDia)} sc</span>`}</div>`;
-  }).join('') || '<p class="note" style="margin:0">Nenhum contrato carregou neste dia.</p>';
-  // cartões
-  $('dCards').innerHTML = hoje.map((c, i) => `<div class="trk${i === selTk ? ' sel' : ''}" data-i="${i}" style="--c:${corK(c.k)}"><div class="t1"><span>${esc(c.h || '--:--')} · ${esc(c.p)}</span><span class="num">${sc(c.sc)}</span></div>
-    <div class="t2">${esc(c.k)} · ${nome(c.c)}</div><div class="t3"><span>${nf0.format(c.pk || 0)} kg</span><span>inteiro ${nf1.format(c.in || 0)}%</span><span>imp. ${nf1.format(c.im || 0)}%</span><span>umid. ${nf1.format(c.um || 0)}%</span>${c.c === 'JOÃO CARLOS' && c.v ? `<span>${rs(c.v)}${c.pg ? '' : ' · <b class="bad">sem pagamento</b>'}</span>` : ''}</div></div>`).join('');
-  // calendário (10 semanas até a semana do dia escolhido)
-  const totDia = new Map(); for (const x of DATA.cargas) if (x.d && doCli(x.c)) totDia.set(x.d, (totDia.get(x.d) || 0) + x.sc);
-  const maxD = Math.max(1, ...totDia.values()); const fimSem = semana(DIA || DATA.ultima_data); const nS = window.innerWidth < 600 ? 7 : 10;
-  const ini = new Date(fimSem + 'T12:00:00Z'); ini.setUTCDate(ini.getUTCDate() - 7 * (nS - 1));
-  const semanas = Array.from({ length: nS }, (_, w) => { const d = new Date(ini); d.setUTCDate(d.getUTCDate() + 7 * w); return d; });
-  const nomesD = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
-  let h = `<div class="wk" style="--n:${nS}"><span></span>${semanas.map((d) => `<span class="mh">${d.toISOString().slice(8, 10)}/${d.toISOString().slice(5, 7)}</span>`).join('')}</div>`;
-  for (let wd = 0; wd < 7; wd++) {
-    h += `<div class="wk" style="--n:${nS}"><span class="dl">${nomesD[wd]}</span>`;
-    for (const s0 of semanas) { const d = new Date(s0); d.setUTCDate(d.getUTCDate() + wd); const k = d.toISOString().slice(0, 10); const v = totDia.get(k) || 0; const p = Math.round((v / maxD) * 100);
-      h += `<button type="button" data-d="${k}" class="${v ? '' : 'z'}${k === DIA ? ' cur' : ''}" style="${v ? `background:color-mix(in srgb,var(--red) ${Math.max(18, p)}%,var(--panel));color:${p > 55 ? '#fff' : 'var(--ink)'}` : ''}" aria-label="${dBR(k)}: ${sc(v)} sacos" title="${dBR(k)}: ${sc(v)} sacos">${v ? (v >= 1000 ? nf1.format(v / 1000) + 'k' : nf0.format(v)) : '·'}</button>`; }
-    h += '</div>';
+  const dias = diasComCarga();
+  if (!F.dia || !dataOk(F.dia)) F.dia = dias[dias.length - 1] || hojeISO();
+  const d = F.dia; $('dSel').value = d; $('dTit').textContent = diaExt(d).replace(/^./, (x) => x.toUpperCase());
+  const cs = cargasOk().filter((c) => c.d === d && (!F.cli || c.c === F.cli) && (!F.k || c.k === F.k)).sort((a, b) => (a.h || '').localeCompare(b.h || ''));
+  const tot = soma(cs, (c) => c.sc), ant = dias.filter((x) => x < d).slice(-20), mapa = porDia(cargasOk().filter((c) => (!F.cli || c.c === F.cli) && (!F.k || c.k === F.k)));
+  const med = ant.length ? soma(ant, (x) => mapa[x].total) / ant.length : 0;
+  const ent = soma(D.entradas.filter((e) => e.d === d && (!F.cli || e.c === F.cli)), (e) => e.verde);
+  $('dK').innerHTML = [
+    ['Sacos carregados', sc(tot), `${nf1.format(soma(cs, (c) => c.pk) / 1000)} toneladas`, ''],
+    ['Caminhões', String(cs.length), cs.length ? `primeiro ${cs[0].h || '—'} · último ${cs[cs.length - 1].h || '—'}` : '—', 'ou'],
+    ['Comparado com a média', med ? (tot >= med ? '▲ ' : '▼ ') + pc((tot / med) * 100) : '—', med ? `média dos 20 dias anteriores: ${sc(med)} sc` : '', tot >= med ? '' : 'vm'],
+    ['Entrada no dia', ent ? sc(ent) + ' sc' : '—', 'arroz verde que chegou', 'az'],
+  ].map(([t, v, s, cl]) => `<div class="kpi ${cl}"><div class="t">${t}</div><div class="v num">${v}</div><div class="s">${s}</div></div>`).join('');
+  $('dCam').innerHTML = cs.length ? cs.map((c, i) => `<div class="truck" style="border-top-color:${COR[c.c]}">
+      <div class="h"><span>🚚 Caminhão ${i + 1}</span><span>${esc(c.h || '')}</span></div>
+      <div class="sc num">${sc2(c.sc)} sc</div><div class="k">${esc(c.k)}</div>
+      <div class="m">Placa ${esc(c.p || '—')} · ${nf0.format(c.pk || 0)} kg${c.in ? ' · inteiro ' + nf1.format(c.in) + '%' : ''}${c.v ? '<br>' + rs(c.v) + (c.pg ? ' · <span class="grn">pago</span>' : ' · <span class="red">sem pagamento lançado</span>') : ''}</div></div>`).join('')
+    : `<div class="vazio">Nenhum caminhão carregado neste dia${F.cli || F.k ? ' (com os filtros escolhidos)' : ''}. Use ◀ ▶ para ir a um dia com carga.</div>`;
+  rCal(mapa, dias);
+  // por hora no período filtrado
+  const hs = {}; for (const c of cargasOk().filter(noF)) { const h = parseInt((c.h || '').slice(0, 2), 10); if (isNaN(h)) continue; (hs[h] ||= { d: String(h), partes: {}, total: 0, n: 0 }); hs[h].partes[c.c] = (hs[h].partes[c.c] || 0) + c.sc; hs[h].total += c.sc; hs[h].n++; }
+  const serie = []; for (let h = 6; h <= 22; h++) serie.push({ ...(hs[h] || { d: String(h), partes: {}, total: 0, n: 0 }), x: h + 'h', rot: `${h}h às ${h + 1}h`, extra: hs[h] ? hs[h].n + ' caminhões' : '' });
+  colunas($('barsHora'), $('xHora'), serie, {});
+}
+function rCal(mapa, dias) {
+  const fim = F.dia > (dias[dias.length - 1] || '') ? F.dia : (dias[dias.length - 1] || F.dia);
+  const fimS = addD(fim, 6 - ((dt(fim).getUTCDay() + 6) % 7));
+  const sem = innerWidth < 640 ? 7 : 10; const ini = addD(fimS, -(sem * 7 - 1));
+  const max = Math.max(1, ...Object.values(mapa).map((x) => x.total));
+  let h = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'].map((x) => `<div class="h">${x}</div>`).join('');
+  for (let d = ini; d <= fimS; d = addD(d, 1)) {
+    const x = mapa[d]; const a = x ? 0.18 + 0.82 * (x.total / max) : 0;
+    h += d > hojeISO() ? '<span class="x"></span>' : `<button type="button" class="${d === F.dia ? 'on' : ''}" data-d="${d}" style="${x ? `background:rgba(47,125,79,${a});color:${a > .5 ? '#fff' : '#1d2a22'}` : ''}" data-tip="${diaExt(d)}<br>${x ? `<b>${sc(x.total)} sc</b> · ${x.n} caminhões` : 'sem carga'}">${dDM(d)}${x ? `<small>${kSc(x.total)}</small>` : ''}</button>`;
   }
-  $('dCal').innerHTML = h;
+  $('cal').innerHTML = h;
 }
-$('dCal').addEventListener('click', (e) => { const b = e.target.closest('button[data-d]'); if (b) { DIA = b.dataset.d; selTk = -1; rDia(); } });
-$('dPrev').addEventListener('click', () => { const d = diasCom().filter((x) => x < DIA); if (d.length) { DIA = d[d.length - 1]; selTk = -1; rDia(); } });
-$('dNext').addEventListener('click', () => { const d = diasCom().filter((x) => x > DIA); if (d.length) { DIA = d[0]; selTk = -1; rDia(); } });
-$('dUlt').addEventListener('click', () => { DIA = ''; selTk = -1; rDia(); });
-$('dSel').addEventListener('change', (e) => { if (e.target.value) { DIA = e.target.value; S.diaLivre = true; selTk = -1; rDia(); S.diaLivre = false; } });
-$('dCards').addEventListener('click', (e) => { const c = e.target.closest('.trk'); if (!c) return; selTk = +c.dataset.i; for (const x of $('dCards').children) x.classList.toggle('sel', x === c); for (const g of $('dPatio').querySelectorAll('.tk')) g.classList.toggle('sel', +g.dataset.i === selTk); });
-ro.observe($('dPatio'));
+$('cal').addEventListener('click', (e) => { const b = e.target.closest('button[data-d]'); if (b) { F.dia = b.dataset.d; rDia(); } });
+$('dSel').addEventListener('change', (e) => { if (e.target.value) { F.dia = e.target.value; rDia(); } });
+$('dAnt').addEventListener('click', () => { const d = diasComCarga().filter((x) => x < F.dia); if (d.length) { F.dia = d[d.length - 1]; rDia(); } });
+$('dPro').addEventListener('click', () => { const d = diasComCarga().find((x) => x > F.dia); if (d) { F.dia = d; rDia(); } });
+$('dUlt').addEventListener('click', () => { const d = diasComCarga(); F.dia = d[d.length - 1]; rDia(); });
 
-// ---------- resumo da 1ª aba ----------
-function rResumo() {
-  const RS = DATA.resumo || {}; const C = DATA.conferencia || [];
-  if (!RS.existe) { $('rLead').textContent = 'A aba RESUMO ENTRADA E SAIDAS não foi encontrada na planilha de ENTRADA.'; return; }
-  const ruins = C.filter((x) => !x.ok);
-  $('rLead').innerHTML = ruins.length
-    ? `<b>${C.length - ruins.length} de ${C.length}</b> números da 1ª aba conferem com as abas de lançamento. <b class="bad">${ruins.length} não conferem</b> — estão marcados em vermelho abaixo. Para os números oficiais, vale o recalculado pelas abas.`
-    : `<b class="ok">Todos os ${C.length} números conferidos da 1ª aba batem</b> com as abas de lançamento.`;
-  const est = RS.estoque || []; const jc = est.find((e) => e.cliente === 'JOÃO CARLOS') || {}, jm = est.find((e) => e.cliente === 'JAMES / VICENTE') || {};
-  const cj = DATA.calculado['JOÃO CARLOS'] || {}, cm = DATA.calculado['JAMES / VICENTE'] || {};
-  const campos = [['verde', 'Total verde (sc)'], ['limpo_seco', 'Total limpo/seco (sc)'], ['media_int', 'Média de inteiro (%)'], ['servico9', 'Serviço de secagem 9% (sc)'], ['saldo_produtor', 'Saldo produtor (sc)'],
-    ['saldo', 'Saldo (sc)'], ['retirado', 'Retirado (sc)'], ['armaz_exp', 'Armazenagem/expedição do cliente (sc)'], ['quebra', 'Quebra técnica (sc)'], ['armazenado', 'Total armazenado (sc)']];
-  const cell = (pl, ab) => { const dv = pl != null && ab != null && Math.abs(pl - ab) > 1; return `<td class="n${dv ? ' dv' : ''}">${pl == null ? '—' : sc(pl)}</td><td class="n${dv ? ' dv' : ''}">${ab == null ? '—' : sc(ab)}${dv ? ` <span class="bad conf">(${pl - ab > 0 ? '+' : ''}${sc(pl - ab)})</span>` : ''}</td>`; };
-  $('rEst').innerHTML = campos.map(([k, rot]) => `<tr${k === 'armazenado' ? ' class="tot"' : ''}><td>${rot}</td>${cell(jc[k], k === 'media_int' ? null : cj[k])}${cell(jm[k], k === 'media_int' ? null : cm[k])}</tr>`).join('');
-  // saldo JC: 1ª aba x abas
-  const B = RS.balancoJC || []; const v = (re) => (B.find((x) => re.test(x.rotulo.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase())) || {}).valor;
-  const linhas = [['Total de entrada (limpo e seco)', v(/^TOTAL ENTRADA/), cj.limpo_seco], ['+ Serviço de secagem 9% (do James)', v(/SECAGEM/), cm.servico9], ['+ Armazenagem e expedição (do James)', v(/ARMAZENAGEM/), cj.armaz_exp],
-    ['= Total geral de arroz do João Carlos', v(/TOTAL GERAL/), (cj.limpo_seco || 0) + (cm.servico9 || 0) + (cj.armaz_exp || 0)], ['− Total retirado', v(/TOTAL RETIRADO/), cj.retirado], ['− Quebra técnica', v(/QUEBRA/), cj.quebra], ['= Saldo armazenado', v(/SALDO ARMAZENADO/), cj.armazenado]];
-  $('rBal').innerHTML = `<div class="h"><span></span><span>1ª aba</span><span>Abas</span></div>` + linhas.map(([r, a, b], i) => { const dv = a != null && b != null && Math.abs(a - b) > 1; return `<div class="${i === linhas.length - 1 ? 'fin' : ''}"><span>${r}</span><span class="num${dv ? ' bad' : ''}">${a == null ? '—' : sc(a)}</span><span class="num">${b == null ? '—' : sc(b)}</span></div>`; }).join('');
-  // compradores
-  const confDe = (bloco, item) => C.filter((x) => x.bloco === bloco && x.item === item);
-  $('rComp').innerHTML = (RS.compradores || []).map((x) => {
-    const cs = x.total ? confDe('totais', `TOTAL linha ${x.linha}`) : confDe('compradores', x.nome); const bad = cs.filter((c) => !c.ok);
-    const verd = x.total ? (bad.length ? `<span class="bad">Total não soma todas as linhas: ${bad.map((c) => `${c.campo} ${sc(c.planilha)} x soma ${sc(c.abas)}`).join('; ')}</span>` : (cs.length ? '<span class="ok">Soma confere</span>' : ''))
-      : !cs.length ? '<span class="conf" style="color:var(--mut)">sem aba ligada</span>' : bad.length ? `<span class="bad">${bad.map((c) => `${c.campo}: abas ${c.campo.includes('sc') ? sc(c.abas) : rs(c.abas)}`).join('; ')}</span>` : '<span class="ok">Confere</span>';
-    const dvc = (campo) => cs.some((c) => !c.ok && c.campo === campo) ? ' dv' : '';
-    return `<tr${x.total ? ' class="tot"' : ''}><td>${esc(x.nome)}</td><td class="n">${x.inteiro == null ? '' : nf1.format(x.inteiro)}</td><td class="n${dvc('Qtde (sc)')}">${x.qtde == null ? '' : sc(x.qtde)}</td><td class="n">${x.preco == null ? '' : sc(x.preco)}</td>
-      <td class="n${dvc('Valor total')}">${x.valor == null ? '' : rs(x.valor)}</td><td class="n${dvc('Valor recebido')}">${x.recebido == null ? '' : rs(x.recebido)}</td><td class="n${dvc('SENAR')}">${x.senar == null ? '' : rs(x.senar)}</td><td class="n${dvc('Valor líquido')}">${x.liquido == null ? '' : rs(x.liquido)}</td><td>${verd}</td></tr>`;
-  }).join('');
-  // abertos
-  const ab = [...(RS.abertosJC || []).map((a) => ({ ...a, cli: 'João Carlos' })), ...(RS.abertosJames || []).map((a) => ({ ...a, cli: 'James' }))];
-  $('rAb').innerHTML = ab.map((a) => {
-    const c = DATA.contratos.find((k) => k.status === 'Aberto' && (k.contrato === a.nome || (k.obs || '').includes('"' + a.nome + '"'))) || {};
-    const dv = a.retirado != null && c.retirado_sc != null && Math.abs(a.retirado - c.retirado_sc) > 1;
-    const p = c.contrato_sc ? (c.retirado_sc / c.contrato_sc) * 100 : null;
-    return `<tr><td><b>${esc(a.nome)}</b>${c.contrato && c.contrato !== a.nome ? `<br><span class="conf" style="color:var(--mut)">nas cargas: ${esc(c.contrato)}</span>` : ''}</td><td>${a.cli}</td><td class="n">${a.preco == null ? '—' : sc(a.preco)}</td><td class="n">${a.contrato_sc == null ? '—' : sc0(a.contrato_sc)}</td>
-      <td class="n${dv ? ' dv' : ''}">${a.retirado == null ? '—' : sc(a.retirado)}</td><td class="n${dv ? ' dv' : ''}">${c.retirado_sc == null ? '—' : sc(c.retirado_sc)}</td>
-      <td class="n${c.contrato_sc && c.retirado_sc > c.contrato_sc ? ' dv' : ''}">${c.contrato_sc ? (c.retirado_sc > c.contrato_sc ? '−' + sc(c.retirado_sc - c.contrato_sc) : sc(c.saldo_carregar_sc)) : '—'}</td><td>${prog(p)}</td><td class="n">${c.a_faturar ? rs(c.a_faturar) : '—'}</td></tr>`;
-  }).join('') || '<tr><td colspan="9">Nenhum contrato aberto na 1ª aba.</td></tr>';
-}
-
-function prog(p) { return p == null ? '—' : `<div class="prog"><i><s style="width:${Math.min(100, p)}%"></s></i><span class="num">${nf1.format(p)}%</span></div>`; }
+/* contratos */
 function rContratos() {
-  const C = DATA.contratos; const ord = { Aberto: 0, Encerrado: 1, Retirada: 2 };
-  const jc = C.filter((c) => c.cliente === 'JOÃO CARLOS').sort((a, b) => ord[a.status] - ord[b.status]);
-  const jm = C.filter((c) => c.cliente === 'JAMES / VICENTE').sort((a, b) => ord[a.status] - ord[b.status]);
-  const pct = (c) => (c.contrato_sc ? (c.retirado_sc / c.contrato_sc) * 100 : null);
-  const venda = (c) => c.tipo === 'Venda';
-  $('tbJC').innerHTML = jc.map((c) => `<tr class="click" data-k="${esc(c.contrato)}" tabindex="0"><td><b>${esc(c.contrato)}</b></td><td><span class="pill${c.status === 'Aberto' ? ' ab' : ''}">${esc(c.status)}</span></td>
-    <td class="n">${c.contrato_sc == null ? '—' : sc0(c.contrato_sc)}</td><td class="n">${sc(c.retirado_sc)}</td><td>${prog(pct(c))}</td><td class="n">${c.saldo_carregar_sc == null ? '—' : sc(c.saldo_carregar_sc)}</td>
-    <td class="n">${c.preco_sc == null ? '—' : sc(c.preco_sc)}</td><td class="n">${venda(c) ? rs(c.faturado) : '—'}</td><td class="n">${venda(c) ? rs(c.recebido) : '—'}</td>
-    <td class="n${c.saldo_receber > 1000 ? ' red' : ''}">${venda(c) ? rs(c.saldo_receber) : '—'}</td><td class="n">${venda(c) ? rs(c.a_faturar) : '—'}</td><td class="n">${c.cargas}</td><td class="obs">${esc(c.obs)}</td></tr>`).join('');
-  const s = (rows, k) => rows.reduce((a, x) => a + (x[k] || 0), 0); const v = jc.filter(venda);
-  $('tfJC').innerHTML = `<tr><td>Total</td><td></td><td class="n">${sc0(s(v, 'contrato_sc'))}</td><td class="n">${sc(s(jc, 'retirado_sc'))}</td><td></td><td class="n">${sc(s(jc.filter((c) => c.status === 'Aberto'), 'saldo_carregar_sc'))}</td><td></td><td class="n">${rs(s(v, 'faturado'))}</td><td class="n">${rs(s(v, 'recebido'))}</td><td class="n">${rs(s(v, 'saldo_receber'))}</td><td class="n">${rs(s(v, 'a_faturar'))}</td><td class="n">${s(jc, 'cargas')}</td><td></td></tr>`;
-  $('tbJM').innerHTML = jm.map((c) => `<tr class="click" data-k="${esc(c.contrato)}" tabindex="0"><td><b>${esc(c.contrato)}</b></td><td><span class="pill${c.status === 'Aberto' ? ' ab' : ''}">${esc(c.status)}</span></td>
-    <td class="n">${c.contrato_sc == null ? '—' : sc0(c.contrato_sc)}</td><td class="n">${sc(c.retirado_sc)}</td><td>${prog(pct(c))}</td><td class="n">${c.saldo_carregar_sc == null ? '—' : sc(c.saldo_carregar_sc)}</td><td class="n">${c.cargas}</td><td>${dBR(c.ultima_carga)}</td></tr>`).join('');
-  $('tfJM').innerHTML = `<tr><td>Total</td><td></td><td></td><td class="n">${sc(s(jm, 'retirado_sc'))}</td><td></td><td class="n">${sc(s(jm.filter((c) => c.status === 'Aberto'), 'saldo_carregar_sc'))}</td><td class="n">${s(jm, 'cargas')}</td><td></td></tr>`;
-}
-function abreContrato(k) { S.k = k; location.hash = 'cargas'; render(); }
-for (const id of ['tbJC', 'tbJM']) {
-  $(id).addEventListener('click', (e) => { const tr = e.target.closest('tr[data-k]'); if (tr) abreContrato(tr.dataset.k); });
-  $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') { const tr = e.target.closest('tr[data-k]'); if (tr) abreContrato(tr.dataset.k); } });
+  const cs = cargasOk().filter(noF); const m = {};
+  for (const c of cs) { (m[c.k] ||= { k: c.k, c: c.c, sc: 0 }); m[c.k].sc += c.sc; }
+  const arr = Object.values(m).sort((a, b) => b.sc - a.sc); const max = Math.max(1, ...arr.map((x) => x.sc));
+  $('hbK').innerHTML = arr.length ? arr.map((x) => `<div class="r"><span class="tt" title="${esc(x.k)}">${esc(x.k)}</span><span class="bb"><i style="width:${(x.sc / max) * 100}%;background:${COR[x.c]}"></i></span><span class="vv num">${sc(x.sc)} sc</span></div>`).join('') : '<p class="nota">Nenhuma carga no filtro.</p>';
+  const K = D.contratos.filter((c) => (!F.cli || c.cliente === F.cli) && (!F.k || c.contrato === F.k));
+  $('tbK').innerHTML = K.map((c) => {
+    const p = c.contrato_sc ? Math.min(100, (c.retirado_sc / c.contrato_sc) * 100) : null;
+    const st = c.status === 'Aberto' ? '<span class="tag">aberto</span>' : c.status === 'Encerrado' ? '<span class="tag ok">encerrado</span>' : `<span class="tag ou">${esc(c.status.toLowerCase())}</span>`;
+    return `<tr><td data-l="Contrato"><span class="dot2" style="background:${COR[c.cliente]}"></span><b>${esc(c.contrato)}</b></td><td data-l="Cliente">${NOME[c.cliente]}</td><td data-l="Situação">${st}</td>
+      <td class="n" data-l="Contrato (sc)">${c.contrato_sc ? sc(c.contrato_sc) : '—'}</td><td class="n" data-l="Carregado">${sc2(c.retirado_sc)}</td>
+      <td data-l="% carregado">${p == null ? '—' : `<div class="mini" data-tip="${pc(p)}"><i style="width:${p}%;background:${COR[c.cliente]}"></i></div>`}</td>
+      <td class="n" data-l="Falta">${c.saldo_carregar_sc == null ? '—' : sc2(Math.max(0, c.saldo_carregar_sc))}</td><td class="n" data-l="R$/saco">${c.preco_sc ? sc2(c.preco_sc) : '—'}</td>
+      <td class="n" data-l="Cargas">${c.cargas}</td><td data-l="Última carga">${dBR(c.ultima_carga)}</td></tr>`;
+  }).join('');
+  $('tfK').innerHTML = `<tr><td data-l="">Total</td><td></td><td></td><td class="n" data-l="Contrato (sc)">${sc(soma(K, (c) => c.contrato_sc))}</td><td class="n" data-l="Carregado">${sc2(soma(K, (c) => c.retirado_sc))}</td><td></td><td class="n" data-l="Falta">${sc2(soma(K.filter((c) => c.status === 'Aberto'), (c) => Math.max(0, c.saldo_carregar_sc || 0)))}</td><td></td><td class="n" data-l="Cargas">${soma(K, (c) => c.cargas)}</td><td></td></tr>`;
 }
 
-function cargasFiltradas() {
-  const q = S.q.trim().toLowerCase();
-  return DATA.cargas.filter((x) => doCli(x.c) && noPeriodo(x.d) && (!S.k || x.k === S.k) && (!S.semPg || (x.c === 'JOÃO CARLOS' && x.v > 0 && !x.pg))
-    && (!q || (x.p + ' ' + x.k + ' ' + dBR(x.dt)).toLowerCase().includes(q))).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
-}
+/* cargas */
 function rCargas() {
-  const rows = cargasFiltradas();
-  $('chipK').innerHTML = S.k ? `<span class="chip">Contrato: ${esc(S.k)} <button type="button" id="xK" aria-label="Tirar filtro de contrato">✕</button></span>` : '';
-  if (S.k) $('xK').onclick = () => { S.k = ''; render(); };
-  const t = (k) => rows.reduce((a, x) => a + x[k], 0);
-  $('cgNote').textContent = `${rows.length} cargas · ${sc(t('sc'))} sacos brutos · mais recentes primeiro.`;
-  $('tbCg').innerHTML = rows.map((x) => `<tr><td>${esc(dBR(x.dt))}</td><td>${esc(x.h || '')}</td><td>${nome(x.c)}</td><td>${esc(x.k)}</td><td>${esc(x.p)}</td><td class="n">${sc(x.sc)}</td><td class="n">${sc(x.ls)}</td>
-    <td class="n">${x.c === 'JOÃO CARLOS' && x.v ? rs(x.v) : '—'}</td><td class="n${x.c === 'JOÃO CARLOS' && x.v > 0 && !x.pg ? ' red' : ''}">${x.c === 'JOÃO CARLOS' && x.v ? (x.pg ? rs(x.r) : 'sem pagamento') : '—'}</td></tr>`).join('')
-    || '<tr><td colspan="9">Nenhuma carga com esses filtros.</td></tr>';
-  $('tfCg').innerHTML = rows.length ? `<tr><td colspan="5">Total</td><td class="n">${sc(t('sc'))}</td><td class="n">${sc(t('ls'))}</td><td class="n">${rs(t('v'))}</td><td class="n">${rs(t('r'))}</td></tr>` : '';
+  const q = F.pl.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const cs = D.cargas.filter((c) => (dataOk(c.d) ? noF(c) : (!F.cli || c.c === F.cli) && (!F.k || c.k === F.k) && !F.ini && !F.fim) && (!q || (c.p || '').toUpperCase().replace(/[^A-Z0-9]/g, '').includes(q)))
+    .sort((a, b) => (b.d + (b.h || '')).localeCompare(a.d + (a.h || '')));
+  $('tbC').innerHTML = cs.map((c) => `<tr><td data-l="Data">${dataOk(c.d) ? dBR(c.d) : `<span class="red" data-tip="Data fora da safra: confira na planilha">${dBR(c.d)} ⚠</span>`}</td><td data-l="Hora">${esc(c.h || '')}</td><td data-l="Placa">${esc(c.p || '')}</td>
+    <td data-l="Contrato"><span class="dot2" style="background:${COR[c.c]}"></span>${esc(c.k)}</td><td class="n" data-l="Peso líq.">${nf0.format(c.pk || 0)}</td><td class="n" data-l="Sacos"><b>${sc2(c.sc)}</b></td>
+    <td class="n" data-l="Inteiro %">${c.in ? nf2.format(c.in) : '—'}</td><td class="n" data-l="Umidade %">${c.um ? nf1.format(c.um) : '—'}</td><td class="n" data-l="Valor">${c.v ? rs(c.v) : '—'}</td>
+    <td data-l="Pago?">${c.v ? (c.pg ? '<span class="tag ok">pago</span>' : '<span class="tag al">sem pagamento</span>') : '—'}</td></tr>`).join('') || '<tr><td colspan="10" class="nota">Nenhuma carga no filtro.</td></tr>';
+  $('tfC').innerHTML = cs.length ? `<tr><td data-l="">${cs.length} cargas</td><td></td><td></td><td></td><td class="n" data-l="Peso líq.">${nf0.format(soma(cs, (c) => c.pk))}</td><td class="n" data-l="Sacos">${sc2(soma(cs, (c) => c.sc))}</td><td></td><td></td><td class="n" data-l="Valor">${rs(soma(cs, (c) => c.v))}</td><td></td></tr>` : '';
 }
-$('q').addEventListener('input', (e) => { S.q = e.target.value; rCargas(); });
-$('semPg').addEventListener('change', (e) => { S.semPg = e.target.checked; rCargas(); });
-$('btnCopy').addEventListener('click', async () => {
-  const rows = cargasFiltradas(); const tsv = ['Data\tHora\tCliente\tContrato\tPlaca\tSacos brutos\tSacos limpo/seco\tValor\tRecebido']
-    .concat(rows.map((x) => [dBR(x.dt), x.h || '', nome(x.c), x.k, x.p, nf2.format(x.sc), nf2.format(x.ls), nf2.format(x.v), x.pg ? nf2.format(x.r) : ''].join('\t'))).join('\n');
-  try { await navigator.clipboard.writeText(tsv); $('btnCopy').textContent = 'Copiado — cole no Excel'; } catch (e) { $('btnCopy').textContent = 'Não foi possível copiar'; }
-  setTimeout(() => { $('btnCopy').textContent = 'Copiar tabela'; }, 2500);
-});
+$('fPl').addEventListener('input', (e) => { F.pl = e.target.value; rCargas(); });
 
-function rReceb() {
-  const ent = DATA.entradas.filter((x) => doCli(x.c) && noPeriodo(x.d));
-  barras('figD', 'legD', agrupa(ent, (x) => x.d, 'verde'), dDM, '');
-  const sel = S.cli ? [S.cli] : CLI;
-  $('tbRec').innerHTML = sel.map((c) => { const r = ent.filter((x) => x.c === c); const v = r.reduce((a, x) => a + x.verde, 0), l = r.reduce((a, x) => a + x.ls, 0);
-    return `<tr><td>${nome(c)}</td><td class="n">${r.length}</td><td class="n">${r.reduce((a, x) => a + x.n, 0)}</td><td class="n">${sc(v)}</td><td class="n">${sc(l)}</td><td class="n">${v ? nf1.format((l / v) * 100) + '%' : '—'}</td></tr>`; }).join('');
-}
-function rAtencao() {
-  $('tbAt').innerHTML = DATA.atencao.map((a) => `<tr><td class="n">${a.ordem}</td><td><b>${esc(a.tema)}</b></td><td>${esc(a.detalhe)}</td><td class="num">${esc(a.impacto)}</td></tr>`).join('') || '<tr><td colspan="4">Nada a apontar.</td></tr>';
+/* entradas */
+function rEntradas() {
+  const es = D.entradas.filter((e) => dataOk(e.d) && (!F.cli || e.c === F.cli) && (!F.ini || e.d >= F.ini) && (!F.fim || e.d <= F.fim));
+  const m = {}; for (const e of es) { (m[e.d] ||= { d: e.d, partes: {}, total: 0, n: 0 }); m[e.d].partes[e.c] = (m[e.d].partes[e.c] || 0) + e.verde; m[e.d].total += e.verde; m[e.d].n += e.n; }
+  const ds = Object.keys(m).sort();
+  if (ds.length) colunas($('barsEnt'), $('xEnt'), serieDias(m, ds[0], ds[ds.length - 1]).map((x) => ({ ...x, x: dDM(x.d), rot: diaExt(x.d), extra: x.n ? x.n + ' cargas de entrada' : '' })), { rotTopo: true });
+  else { $('barsEnt').innerHTML = '<div class="vazio" style="width:100%">Nenhuma entrada no período.</div>'; $('xEnt').innerHTML = ''; }
+  const lin = es.slice().sort((a, b) => (b.d < a.d ? -1 : 1));
+  $('tbE').innerHTML = lin.map((e) => `<tr><td data-l="Data">${dBR(e.d)}</td><td data-l="Cliente"><span class="dot2" style="background:${COR[e.c]}"></span>${NOME[e.c]}</td><td class="n" data-l="Cargas">${e.n}</td><td class="n" data-l="Sacos verdes">${sc2(e.verde)}</td><td class="n" data-l="Limpo e seco">${sc2(e.ls)}</td><td class="n" data-l="Perda %">${e.verde ? nf1.format((1 - e.ls / e.verde) * 100) + '%' : '—'}</td></tr>`).join('');
+  const v = soma(es, (e) => e.verde), l = soma(es, (e) => e.ls);
+  $('tfE').innerHTML = `<tr><td data-l="">Total</td><td></td><td class="n" data-l="Cargas">${soma(es, (e) => e.n)}</td><td class="n" data-l="Sacos verdes">${sc2(v)}</td><td class="n" data-l="Limpo e seco">${sc2(l)}</td><td class="n" data-l="Perda %">${v ? nf1.format((1 - l / v) * 100) + '%' : '—'}</td></tr>`;
 }
 
-const VIEWS = ['geral', 'dia', 'resumo', 'contratos', 'cargas', 'recebimento', 'atencao'];
+/* financeiro */
+function rFin() {
+  const K = D.contratos.filter((c) => c.preco_sc && (!F.cli || c.cliente === F.cli) && (!F.k || c.contrato === F.k));
+  const max = Math.max(1, ...K.map((c) => c.recebido + Math.max(0, c.saldo_receber) + (c.a_faturar || 0)));
+  $('hbF').innerHTML = K.length ? K.map((c) => { const a = c.recebido, b = Math.max(0, c.saldo_receber), f = c.a_faturar || 0;
+    return `<div class="r"><span class="tt" title="${esc(c.contrato)}">${esc(c.contrato)}</span><span class="bb" data-tip="${esc(c.contrato)}<br>Recebido ${rs(a)}<br>Falta receber ${rs(b)}<br>Vai faturar ${rs(f)}"><i style="width:${(a / max) * 100}%;background:var(--verde)"></i><i style="left:${(a / max) * 100}%;width:${(b / max) * 100}%;background:var(--vermelho);border-radius:0"></i><i style="left:${((a + b) / max) * 100}%;width:${(f / max) * 100}%;background:#c9d7ea;border-radius:0"></i></span><span class="vv num">${rsK(a + b + f)}</span></div>`; }).join('')
+    : '<p class="nota">Sem vendas com preço no filtro (contratos do James são vendas do próprio cliente).</p>';
+  $('tbF').innerHTML = K.map((c) => `<tr><td data-l="Contrato"><b>${esc(c.contrato)}</b></td><td data-l="Situação">${c.status === 'Aberto' ? '<span class="tag">aberto</span>' : '<span class="tag ok">encerrado</span>'}</td><td class="n" data-l="R$/saco">${sc2(c.preco_sc)}</td><td class="n" data-l="Faturado">${rs(c.faturado)}</td><td class="n" data-l="Recebido">${rs(c.recebido)}</td>
+    <td class="n${c.saldo_receber > 1 ? ' red' : ''}" data-l="Falta receber">${c.saldo_receber < -1 ? `<span data-tip="Recebido a mais que o faturado">${rs(c.saldo_receber)}</span>` : rs(Math.max(0, c.saldo_receber))}</td><td class="n" data-l="Vai faturar">${c.a_faturar ? rs(c.a_faturar) : '—'}</td><td class="n" data-l="SENAR">${c.senar ? rs(c.senar) : '—'}</td></tr>`).join('');
+  $('tfF').innerHTML = `<tr><td data-l="">Total</td><td></td><td></td><td class="n" data-l="Faturado">${rs(soma(K, (c) => c.faturado))}</td><td class="n" data-l="Recebido">${rs(soma(K, (c) => c.recebido))}</td><td class="n" data-l="Falta receber">${rs(soma(K, (c) => Math.max(0, c.saldo_receber)))}</td><td class="n" data-l="Vai faturar">${rs(soma(K, (c) => c.a_faturar))}</td><td class="n" data-l="SENAR">${rs(soma(K, (c) => c.senar))}</td></tr>`;
+}
+
+/* conferência */
+function rConf() {
+  const A = (D.atencao || []).slice().sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+  $('alertas').innerHTML = A.length ? A.map((a) => `<div class="alerta"><span class="imp">${esc(a.impacto || '')}</span><h3>⚠ ${esc(a.tema)}</h3><p>${esc(a.detalhe)}</p></div>`).join('') : '<p class="nota">Tudo confere. 👍</p>';
+  const R = (D.conferencia || []).filter((x) => x.bloco === 'estoque');
+  $('tbR').innerHTML = R.map((x) => `<tr><td data-l="Cliente">${esc(x.item)}</td><td data-l="Campo">${esc(x.campo)}</td><td class="n" data-l="1ª aba">${x.planilha == null ? '—' : sc2(x.planilha)}</td><td class="n" data-l="Abas">${x.abas == null ? '—' : sc2(x.abas)}</td><td class="n${x.ok ? ' grn' : ' red'}" data-l="Diferença">${x.ok ? '✓ confere' : sc2(x.dif)}</td></tr>`).join('');
+}
+
+/* filtros */
+function filtrou() { rFiltros(); rKpis(); rAba(); document.querySelectorAll('#segP button').forEach((b) => b.setAttribute('aria-pressed', 'false')); }
+$('fCli').addEventListener('change', (e) => { F.cli = e.target.value; F.k = ''; filtrou(); });
+$('fK').addEventListener('change', (e) => { F.k = e.target.value; filtrou(); });
+$('fIni').addEventListener('change', (e) => { F.ini = e.target.value; filtrou(); });
+$('fFim').addEventListener('change', (e) => { F.fim = e.target.value; filtrou(); });
+$('segP').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const n = +b.dataset.p; F.fim = ''; F.ini = n ? addD(D.ultima_data || hojeISO(), -(n - 1)) : ''; rFiltros(); rKpis(); rAba(); document.querySelectorAll('#segP button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+$('fLimpa').addEventListener('click', () => { Object.assign(F, { cli: '', k: '', ini: '', fim: '', pl: '' }); $('fPl').value = ''; filtrou(); document.querySelector('#segP [data-p="0"]').setAttribute('aria-pressed', 'true'); });
+
 function render() {
-  if (!DATA) return;
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'geral';
-  for (const id of VIEWS) $('v-' + id).classList.toggle('on', id === v);
-  for (const a of $('tabs').querySelectorAll('a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
-  for (const b of $('segCli').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.c === S.cli));
-  $('dIni').value = S.ini; $('dFim').value = S.fim;
-  $('dataRef').textContent = 'dados até ' + dBR(DATA.ultima_data);
-  $('srcBadge').classList.remove('prev');
-  $('srcTxt').textContent = 'Atualizado em ' + new Date(DATA.gerado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  ({ geral: rGeral, dia: rDia, resumo: rResumo, contratos: rContratos, cargas: rCargas, recebimento: rReceb, atencao: rAtencao })[v]();
+  $('app').hidden = false;
+  const g = new Date(D.gerado_em);
+  $('atTxt').textContent = 'Planilhas lidas em ' + g.toLocaleDateString('pt-BR') + ' às ' + g.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  $('atual').classList.remove('off');
+  rManchete(); rCaminho(); rSilo(); rAbertos(); rDinheiro(); rBarrasDia();
+  rFiltros(); rKpis(); rAba();
+  const nA = (D.atencao || []).length; $('nAt').hidden = !nA; $('nAt').textContent = nA;
+  $('rod').textContent = 'Dados das planilhas ENTRADA e SAÍDA DE ARROZ SAFRA 25-26 · atualiza sozinho a cada 5 minutos.';
 }
-window.addEventListener('hashchange', render);
-$('segCli').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.cli = b.dataset.c; salvaFiltros(); render(); });
-$('dIni').addEventListener('change', (e) => { S.ini = e.target.value; salvaFiltros(); render(); });
-$('dFim').addEventListener('change', (e) => { S.fim = e.target.value; salvaFiltros(); render(); });
-$('btnLimpa').addEventListener('click', () => { S.ini = S.fim = ''; salvaFiltros(); render(); });
+let larg = innerWidth; addEventListener('resize', () => { if (D && Math.abs(innerWidth - larg) > 80) { larg = innerWidth; rBarrasDia(); if (F.aba === 'dia') rDia(); } });
 
-// ---------- carga dos dados publicados ----------
+/* ---------- carga dos dados ---------- */
 const b64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 async function abrir(pacote, cod) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(cod), 'PBKDF2', false, ['deriveKey']);
@@ -636,32 +755,31 @@ let codigo = ''; try { codigo = localStorage.getItem('bi-arroz-cod') || sessionS
 let pendente = null;
 async function carrega() {
   try {
-    $('srcTxt').textContent = 'Buscando dados…';
+    $('atTxt').textContent = 'Buscando dados…';
     const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const pacote = await r.json();
     if (pacote.cripto) {
       if (!codigo) { pendente = pacote; $('gate').hidden = false; $('gCod').focus(); return; }
-      try { DATA = await abrir(pacote, codigo); }
+      try { D = await abrir(pacote, codigo); }
       catch (e) { codigo = ''; try { localStorage.removeItem('bi-arroz-cod'); sessionStorage.removeItem('bi-arroz-cod'); } catch (x) {} pendente = pacote; $('gTxt').textContent = 'O código mudou. Digite o código de acesso atual.'; $('gate').hidden = false; return; }
-    } else DATA = pacote;
+    } else D = pacote;
     $('gate').hidden = true; render();
   } catch (e) {
-    $('srcBadge').classList.add('prev');
-    $('srcTxt').textContent = DATA ? 'Sem conexão: mostrando a última leitura' : 'Não foi possível buscar os dados (' + e.message + ')';
+    $('atual').classList.add('off');
+    $('atTxt').textContent = D ? 'Sem conexão: mostrando a última leitura' : 'Não foi possível buscar os dados (' + e.message + ')';
   }
 }
 $('gForm').addEventListener('submit', async (ev) => {
   ev.preventDefault(); const cod = $('gCod').value;
   try {
-    DATA = await abrir(pendente, cod); codigo = cod;
+    D = await abrir(pendente, cod); codigo = cod;
     try { ($('gLem').checked ? localStorage : sessionStorage).setItem('bi-arroz-cod', cod); } catch (e) {}
     $('gErr').hidden = true; $('gate').hidden = true; $('gCod').value = ''; render();
   } catch (e) { $('gErr').hidden = false; $('gCod').select(); }
 });
 $('btnRec').addEventListener('click', carrega);
 setInterval(() => { if (!document.hidden && $('gate').hidden) carrega(); }, 300000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && $('gate').hidden && DATA) carrega(); });
 carrega();
 }
 </script>
